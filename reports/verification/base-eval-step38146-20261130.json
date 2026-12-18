@@ -1,0 +1,260 @@
+{
+  "checkpoint": "/data/mini-k3/checkpoints/step_038146/model.pt",
+  "benchmarks": {
+    "arc_easy": {
+      "total": 2376,
+      "correct_raw": 1384,
+      "acc_raw": 58.25,
+      "correct_norm": 1236,
+      "acc_norm": 52.02
+    },
+    "arc_challenge": {
+      "total": 1172,
+      "correct_raw": 287,
+      "acc_raw": 24.49,
+      "correct_norm": 330,
+      "acc_norm": 28.16
+    },
+    "piqa": {
+      "total": 1838,
+      "correct_raw": 1206,
+      "acc_raw": 65.61,
+      "correct_norm": 1197,
+      "acc_norm": 65.13
+    },
+    "winogrande": {
+      "total": 1267,
+      "correct_raw": 655,
+      "acc_raw": 51.7,
+      "correct_norm": 655,
+      "acc_norm": 51.7
+    },
+    "hellaswag": {
+      "total": 10042,
+      "correct_raw": 3104,
+      "acc_raw": 30.91,
+      "correct_norm": 3500,
+      "acc_norm": 34.85
+    },
+    "mmlu_text_2k": {
+      "total": 2000,
+      "correct_raw": 560,
+      "acc_raw": 28.0,
+      "correct_norm": 600,
+      "acc_norm": 30.0
+    },
+    "mmlu_0shot": {
+      "total": 14042,
+      "correct": 3492,
+      "acc": 24.87,
+      "by_cat": {
+        "Humanities": {
+          "correct": 1153,
+          "total": 4705,
+          "acc": 24.51
+        },
+        "Other": {
+          "correct": 807,
+          "total": 3242,
+          "acc": 24.89
+        },
+        "STEM": {
+          "correct": 738,
+          "total": 3018,
+          "acc": 24.45
+        },
+        "Social Sciences": {
+          "correct": 794,
+          "total": 3077,
+          "acc": 25.8
+        }
+      }
+    },
+    "mmlu_5shot": {
+      "total": 14042,
+      "correct": 3543,
+      "acc": 25.23,
+      "by_cat": {
+        "Humanities": {
+          "correct": 1178,
+          "total": 4705,
+          "acc": 25.04
+        },
+        "Other": {
+          "correct": 865,
+          "total": 3242,
+          "acc": 26.68
+        },
+        "STEM": {
+          "correct": 761,
+          "total": 3018,
+          "acc": 25.22
+        },
+        "Social Sciences": {
+          "correct": 739,
+          "total": 3077,
+          "acc": 24.02
+        }
+      }
+    },
+    "humaneval": {
+      "total": 164,
+      "passed": 8,
+      "pass_at_1": 4.88,
+      "passed_ids": [
+        "HumanEval/23",
+        "HumanEval/29",
+        "HumanEval/30",
+        "HumanEval/35",
+        "HumanEval/42",
+        "HumanEval/53",
+        "HumanEval/58",
+        "HumanEval/60"
+      ]
+    }
+  },
+  "extra": {
+    "validation_128": {
+      "batches": 128,
+      "tokens": 262144,
+      "lm_loss": 2.673986,
+      "ppl": 14.4976,
+      "mtp_loss": 3.150897,
+      "readiness": "ready"
+    },
+    "niah_2048": {
+      "correct": 50,
+      "total": 50,
+      "by_depth": {
+        "0.1": {
+          "correct": 10,
+          "total": 10
+        },
+        "0.25": {
+          "correct": 10,
+          "total": 10
+        },
+        "0.5": {
+          "correct": 10,
+          "total": 10
+        },
+        "0.75": {
+          "correct": 10,
+          "total": 10
+        },
+        "0.9": {
+          "correct": 10,
+          "total": 10
+        }
+      },
+      "sec": 65.95
+    },
+    "niah_probes": {
+      "1024": {
+        "status": "trained",
+        "correct": 15,
+        "total": 15,
+        "by_depth": {
+          "0.1": {
+            "correct": 5,
+            "total": 5
+          },
+          "0.5": {
+            "correct": 5,
+            "total": 5
+          },
+          "0.9": {
+            "correct": 5,
+            "total": 5
+          }
+        }
+      },
+      "4096": {
+        "status": "UNTRAINED",
+        "correct": 15,
+        "total": 15,
+        "by_depth": {
+          "0.1": {
+            "correct": 5,
+            "total": 5
+          },
+          "0.5": {
+            "correct": 5,
+            "total": 5
+          },
+          "0.9": {
+            "correct": 5,
+            "total": 5
+          }
+        }
+      }
+    },
+    "gsm8k_4shot_200": {
+      "correct": 5,
+      "total": 200,
+      "sec": 2364.8,
+      "samples": [
+        {
+          "q": "Jared is trying to increase his typing speed. He starts with 47 words per minute (WPM). After some l",
+          "gold": "52",
+          "pred": "5",
+          "ok": false,
+          "out": " Jared started with 47 words per minute. After some lessons the next time he tests his typing speed it has increased to 52 WPM. If he continues to increase his typing speed once mo"
+        },
+        {
+          "q": "Jordan has 2 children who wear diapers.  Each child requires 5 diaper changes per day.  Jordan's wif",
+          "gold": "5",
+          "pred": "2",
+          "ok": false,
+          "out": " Jordan's wife changes half of the diapers.  So in total Jordan's wife has 2 * 5 = 10 diapers.  The answer is 2 * 5 = 10."
+        },
+        {
+          "q": "A wooden bridge can carry no more than 5000 pounds. A delivery truck filled with identical boxes, ea",
+          "gold": "83",
+          "pred": "3755",
+          "ok": false,
+          "out": " The maximum number of boxes which can be loaded onto the truck while not exceeding the bridge's weight limit is 3755. The answer is 3755."
+        }
+      ]
+    },
+    "peak_vram_gib_by_gpu": [
+      9.869,
+      7.729,
+      9.899,
+      7.587
+    ]
+  },
+  "power": {
+    "power_limit_per_gpu_w": 210,
+    "power_limit_total_w": 840,
+    "samples": 2393,
+    "mean_total_gpu_w": 288.0,
+    "p95_total_gpu_w": 453.0,
+    "peak_total_gpu_w": 521.2,
+    "peak_timestamp": "2026-11-30 19:29:15",
+    "peak_per_gpu_at_peak": [
+      151.5,
+      133.6,
+      109.6,
+      126.5
+    ],
+    "per_gpu_max_w": [
+      214.1,
+      157.8,
+      164.7,
+      159.4
+    ],
+    "per_gpu_max_temp_c": [
+      52.0,
+      51.0,
+      48.0,
+      39.0
+    ],
+    "per_gpu_max_uncorrected_ecc": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

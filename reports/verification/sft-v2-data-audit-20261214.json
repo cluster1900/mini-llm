@@ -1,0 +1,476 @@
+{
+  "audit_summary": {
+    "status": "audited",
+    "elapsed_sec": 1264.1,
+    "manifest_path": "/data/mini-k3/data/sft-v2/MANIFEST.json",
+    "manifest_sha256": "30e696917b2d4bf8ba674ad0676434a2545e50de140259bf754ee00b58cc0a9e",
+    "tokenizer_fingerprint": "1732cd666e532d83bf2e6ff13888950eb517b6d2c8c2ffc542804907dd9026e8",
+    "vocab_size": 163840,
+    "benchmark_13grams_sha256": "8e1b0426827e05b0c2867098b59d4fba366057b40d74460e328e588ebaf15168",
+    "script_sha256": "4da441f9ee9c22f0485c0d01335d00f32942a9c075859da00f722ec7885c4aae",
+    "carried_over_sources": [
+      "openhermes",
+      "ultrafeedback"
+    ],
+    "new_sources": {
+      "ultrachat_200k": {
+        "upstream_repo": "HuggingFaceH4/ultrachat_200k",
+        "upstream_revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+        "license": "MIT",
+        "license_notes": "Explicit YAML `license: mit` on HuggingFace & ModelScope; SHA256 bit-for-bit verified against HF commit.",
+        "counts": {
+          "input_rows": 230975,
+          "reject_identity_pollution": 89,
+          "reject_repetition_loop": 331,
+          "reject_unexpected_script": 27,
+          "reject_empty_turn": 34,
+          "reject_encoding_damage": 40,
+          "validation_documents": 23012,
+          "validation_tokens": 26867309,
+          "validation_supervised_tokens": 20581871,
+          "validation_multi_turn_docs": 23012,
+          "validation_cjk_docs": 16,
+          "removed_contaminated": 497,
+          "reject_nul_byte": 2,
+          "train_documents": 206942,
+          "train_tokens": 242723435,
+          "train_supervised_tokens": 186555766,
+          "train_multi_turn_docs": 206931,
+          "train_cjk_docs": 226,
+          "reject_secret_pattern": 1
+        },
+        "length_stats": {
+          "train_avg_tokens": 1172.91,
+          "train_p50_tokens": 1081,
+          "train_p95_tokens": 2207,
+          "train_max_tokens": 4395,
+          "train_multi_turn_pct": 99.99,
+          "train_cjk_pct": 0.11,
+          "validation_avg_tokens": 1167.53
+        },
+        "subsource_train_counts": {
+          "train_sft_0": 68989,
+          "train_sft_1": 68949,
+          "train_sft_2": 69004
+        },
+        "decontamination": {
+          "checked_documents": 230451,
+          "removed_contaminated": 497,
+          "contamination_rate_pct": 0.2157,
+          "hits_by_benchmark": {
+            "code": 457,
+            "prose": 40
+          }
+        },
+        "train_validation_overlap": 0,
+        "files": [
+          {
+            "path": "/data/mini-k3/data/sft-v2/tokenized/ultrachat_200k/train.jsonl",
+            "split": "train",
+            "bytes": 2871649220,
+            "sha256": "5102652b10dc811735d438929d74a09ba2387c472b9116ab68beeb12a4538a90"
+          },
+          {
+            "path": "/data/mini-k3/data/sft-v2/tokenized/ultrachat_200k/validation.jsonl",
+            "split": "validation",
+            "bytes": 317902099,
+            "sha256": "acfa7675f7f56e43f5c7524afd757a2dbe9b9254257c24292dd6671c0a44dff7"
+          }
+        ]
+      },
+      "smoltalk_zh": {
+        "upstream_repo": "opencsg/smoltalk-chinese",
+        "upstream_revision": "5edf5d0d7b06794755cf78b274a150a4efe1c9d4",
+        "license": "Apache-2.0 (OpenCSG Community License)",
+        "license_notes": "Explicit YAML `license: apache-2.0` on HuggingFace & ModelScope (same OpenCSG Community License family as pretraining corpus `opencsg/chinese-fineweb-edu`: non-commercial/research Apache-2.0; commercial use requires OpenCSG email authorization per README).",
+        "counts": {
+          "input_rows": 334597,
+          "reject_low_quality_score": 4590,
+          "reject_repetition_loop": 363,
+          "reject_identity_pollution": 47,
+          "reject_missing_cjk": 2667,
+          "reject_encoding_damage": 6,
+          "train_documents": 134618,
+          "train_tokens": 111636184,
+          "train_supervised_tokens": 89846475,
+          "train_multi_turn_docs": 95307,
+          "train_cjk_docs": 134618,
+          "validation_documents": 2785,
+          "validation_tokens": 2349915,
+          "validation_supervised_tokens": 1907209,
+          "validation_multi_turn_docs": 1984,
+          "validation_cjk_docs": 2785,
+          "removed_contaminated": 999,
+          "reject_secret_pattern": 2,
+          "dropped_subsource_cap": 188517,
+          "reject_nul_byte": 3
+        },
+        "length_stats": {
+          "train_avg_tokens": 829.28,
+          "train_p50_tokens": 669,
+          "train_p95_tokens": 2101,
+          "train_max_tokens": 5391,
+          "train_multi_turn_pct": 70.8,
+          "train_cjk_pct": 100.0,
+          "validation_avg_tokens": 843.78
+        },
+        "subsource_train_counts": {
+          "advice-seeking": 10702,
+          "brainstorming": 10050,
+          "coding": 11039,
+          "document-qa": 11780,
+          "everyday": 7221,
+          "format-constrain": 11746,
+          "information-seeking": 11721,
+          "math": 11578,
+          "planning": 9506,
+          "reasoning": 11710,
+          "rewrite": 11733,
+          "summary": 11778,
+          "translate": 4054
+        },
+        "decontamination": {
+          "checked_documents": 138402,
+          "removed_contaminated": 999,
+          "contamination_rate_pct": 0.7218,
+          "hits_by_benchmark": {
+            "code": 996,
+            "prose": 3
+          }
+        },
+        "train_validation_overlap": 0,
+        "files": [
+          {
+            "path": "/data/mini-k3/data/sft-v2/tokenized/smoltalk_zh/train.jsonl",
+            "split": "train",
+            "bytes": 1388114273,
+            "sha256": "351c9ad8f43740f2f913385292c8e5685b59758dc5e9a928cda32d389805f7b1"
+          },
+          {
+            "path": "/data/mini-k3/data/sft-v2/tokenized/smoltalk_zh/validation.jsonl",
+            "split": "validation",
+            "bytes": 29233316,
+            "sha256": "eef533a8c1de06417e3b62cfff9a0af179c85ec3aebc93f462277bbf56e002cb"
+          }
+        ]
+      },
+      "sharegpt_zh": {
+        "upstream_repo": "shareAI/ShareGPT-Chinese-English-90k",
+        "upstream_revision": "3d4c1c60b786129304a952f78b27b2d74e1f87c2",
+        "license": "Apache-2.0",
+        "license_notes": "Explicit YAML `license: apache-2.0` on HuggingFace & ModelScope; SHA256 bit-for-bit verified against HF commit.",
+        "counts": {
+          "input_rows": 96842,
+          "reject_secret_pattern": 96,
+          "reject_identity_pollution": 802,
+          "reject_empty_turn": 173,
+          "reject_repetition_loop": 424,
+          "reject_exact_duplicate": 1993,
+          "reject_missing_cjk": 50,
+          "reject_encoding_damage": 2,
+          "train_documents": 91089,
+          "train_tokens": 63378035,
+          "train_supervised_tokens": 52685565,
+          "train_multi_turn_docs": 59789,
+          "train_cjk_docs": 91089,
+          "validation_documents": 1860,
+          "validation_tokens": 1305598,
+          "validation_supervised_tokens": 1084412,
+          "validation_multi_turn_docs": 1239,
+          "validation_cjk_docs": 1860,
+          "removed_contaminated": 353
+        },
+        "length_stats": {
+          "train_avg_tokens": 695.78,
+          "train_p50_tokens": 679,
+          "train_p95_tokens": 1344,
+          "train_max_tokens": 3187,
+          "train_multi_turn_pct": 65.64,
+          "train_cjk_pct": 100.0,
+          "validation_avg_tokens": 701.93
+        },
+        "subsource_train_counts": {
+          "common_zh_70k": 71816,
+          "computer_zh_26k": 19273
+        },
+        "decontamination": {
+          "checked_documents": 93302,
+          "removed_contaminated": 353,
+          "contamination_rate_pct": 0.3783,
+          "hits_by_benchmark": {
+            "code": 353
+          }
+        },
+        "train_validation_overlap": 0,
+        "files": [
+          {
+            "path": "/data/mini-k3/data/sft-v2/tokenized/sharegpt_zh/train.jsonl",
+            "split": "train",
+            "bytes": 788884281,
+            "sha256": "c84a545912a589a128d1da578119437175291079ffb72bb936ac867255a32036"
+          },
+          {
+            "path": "/data/mini-k3/data/sft-v2/tokenized/sharegpt_zh/validation.jsonl",
+            "split": "validation",
+            "bytes": 16248643,
+            "sha256": "8b09d7cac050f92d20cab52ec0b46cefe8036e0c3f138de838d33363dc7d07a5"
+          }
+        ]
+      }
+    }
+  },
+  "download_audit": {
+    "status": "complete",
+    "downloaded_at": "2026-12-14T22:01:24+0800",
+    "script_sha256": "4da441f9ee9c22f0485c0d01335d00f32942a9c075859da00f722ec7885c4aae",
+    "sources": {
+      "ultrachat_200k": {
+        "upstream_repo": "HuggingFaceH4/ultrachat_200k",
+        "upstream_revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+        "mirror_backend": "modelscope",
+        "mirror_repo": "HuggingFaceH4/ultrachat_200k",
+        "license": "MIT",
+        "license_notes": "Explicit YAML `license: mit` on HuggingFace & ModelScope; SHA256 bit-for-bit verified against HF commit.",
+        "files": [
+          {
+            "path": "/data/mini-k3/data/sft-v2/raw/ultrachat_200k/data/train_sft-00000-of-00003-a3ecf92756993583.parquet",
+            "rel_path": "data/train_sft-00000-of-00003-a3ecf92756993583.parquet",
+            "split": "train",
+            "subsource": "train_sft_0",
+            "bytes": 243999189,
+            "sha256": "afa8fa7426081b2a0e732fb50dbb5cd402a28ad5f0dbe66c0d996d63e7220727"
+          },
+          {
+            "path": "/data/mini-k3/data/sft-v2/raw/ultrachat_200k/data/train_sft-00001-of-00003-0a1804bcb6ae68c6.parquet",
+            "rel_path": "data/train_sft-00001-of-00003-0a1804bcb6ae68c6.parquet",
+            "split": "train",
+            "subsource": "train_sft_1",
+            "bytes": 243897199,
+            "sha256": "c8230190bc8b29084c974ff32f05589b458fad1908fc4b2fb2b9e1e9f7921f03"
+          },
+          {
+            "path": "/data/mini-k3/data/sft-v2/raw/ultrachat_200k/data/train_sft-00002-of-00003-ee46ed25cfae92c6.parquet",
+            "rel_path": "data/train_sft-00002-of-00003-ee46ed25cfae92c6.parquet",
+            "split": "train",
+            "subsource": "train_sft_2",
+            "bytes": 244131731,
+            "sha256": "6fe7d2a5e95cf660f972ecaf304aa5632d7f53384e4b0e0d0f44d9c96733c03e"
+          },
+          {
+            "path": "/data/mini-k3/data/sft-v2/raw/ultrachat_200k/data/test_sft-00000-of-00001-f7dfac4afe5b93f4.parquet",
+            "rel_path": "data/test_sft-00000-of-00001-f7dfac4afe5b93f4.parquet",
+            "split": "validation",
+            "subsource": "test_sft",
+            "bytes": 81176553,
+            "sha256": "c18fd6e77395577652bdefbc5a87044ea799e989451ecfca5c6cf977ae5c6f70"
+          }
+        ]
+      },
+      "smoltalk_zh": {
+        "upstream_repo": "opencsg/smoltalk-chinese",
+        "upstream_revision": "5edf5d0d7b06794755cf78b274a150a4efe1c9d4",
+        "mirror_backend": "modelscope",
+        "mirror_repo": "opencsg/smoltalk-chinese",
+        "license": "Apache-2.0 (OpenCSG Community License)",
+        "license_notes": "Explicit YAML `license: apache-2.0` on HuggingFace & ModelScope (same OpenCSG Community License family as pretraining corpus `opencsg/chinese-fineweb-edu`: non-commercial/research Apache-2.0; commercial use requires OpenCSG email authorization per README).",
+        "files": [
+          {
+            "path": "/data/mini-k3/data/sft-v2/raw/smoltalk_zh/everyday.parquet",
+            "rel_path": "everyday.parquet",
+            "split": "hash",
+            "subsource": "everyday",
+            "bytes": 16703662,
+            "sha256": "8c7ccee012ec1486a673d2a09970d6263ea3abe34e4f3fa788f30febb30957e4"
+          },
+          {
+            "path": "/data/mini-k3/data/sft-v2/raw/smoltalk_zh/information-seeking.parquet",
+            "rel_path": "information-seeking.parquet",
+            "split": "hash",
+            "subsource": "information-seeking",
+            "bytes": 25153384,
+            "sha256": "ea7f9947804c3146348394177ce1298912ea3056f129a2ccbc25d5ce498e4b40"
+          },
+          {
+            "path": "/data/mini-k3/data/sft-v2/raw/smoltalk_zh/advice-seeking.parquet",
+            "rel_path": "advice-seeking.parquet",
+            "split": "hash",
+            "subsource": "advice-seeking",
+            "bytes": 31104776,
+            "sha256": "e794055e0118afd5079f165f9c505128e1c3b435d55cd6e5941c28f473f3b65e"
+          },
+          {
+            "path": "/data/mini-k3/data/sft-v2/raw/smoltalk_zh/format-constrain.parquet",
+            "rel_path": "format-constrain.parquet",
+            "split": "hash",
+            "subsource": "format-constrain",
+            "bytes": 18104830,
+            "sha256": "7cfbcbefe2c24ce3bf3a172f79d03dda14975e93af6ab9ffc4fb44276e164912"
+          },
+          {
+            "path": "/data/mini-k3/data/sft-v2/raw/smoltalk_zh/summary.parquet",
+            "rel_path": "summary.parquet",
+            "split": "hash",
+            "subsource": "summary",
+            "bytes": 10539315,
+            "sha256": "19148c19f502c01912e5a63d980b1ea83a997b2feb8047b44125d1c9eb7426a6"
+          },
+          {
+            "path": "/data/mini-k3/data/sft-v2/raw/smoltalk_zh/rewrite.parquet",
+            "rel_path": "rewrite.parquet",
+            "split": "hash",
+            "subsource": "rewrite",
+            "bytes": 10763088,
+            "sha256": "398a017574ae5a7215dec63340e7fe4fadac748145628303526ebb73c86dc7a1"
+          },
+          {
+            "path": "/data/mini-k3/data/sft-v2/raw/smoltalk_zh/translate.parquet",
+            "rel_path": "translate.parquet",
+            "split": "hash",
+            "subsource": "translate",
+            "bytes": 2176938,
+            "sha256": "003e6ca31e0219667c4a4d40eb3614de065f6b56b3396d1336b49c90b49fd5bf"
+          },
+          {
+            "path": "/data/mini-k3/data/sft-v2/raw/smoltalk_zh/planning.parquet",
+            "rel_path": "planning.parquet",
+            "split": "hash",
+            "subsource": "planning",
+            "bytes": 38476173,
+            "sha256": "53e42c789a52943e48380590ffdc4fed5818e49f873f71daf1ed0b6c97d4f275"
+          },
+          {
+            "path": "/data/mini-k3/data/sft-v2/raw/smoltalk_zh/brainstorming.parquet",
+            "rel_path": "brainstorming.parquet",
+            "split": "hash",
+            "subsource": "brainstorming",
+            "bytes": 41632915,
+            "sha256": "c5a0063cacc5a64bab819fee69ce0e2a2839e2d26a4ff56d5f0ea8ed41378436"
+          },
+          {
+            "path": "/data/mini-k3/data/sft-v2/raw/smoltalk_zh/document-qa.parquet",
+            "rel_path": "document-qa.parquet",
+            "split": "hash",
+            "subsource": "document-qa",
+            "bytes": 112520614,
+            "sha256": "d660e558affc74657b492b9eb56e7909ebcc517a947bb87a9aacbc2246f8f0a7"
+          },
+          {
+            "path": "/data/mini-k3/data/sft-v2/raw/smoltalk_zh/coding.parquet",
+            "rel_path": "coding.parquet",
+            "split": "hash",
+            "subsource": "coding",
+            "bytes": 127568379,
+            "sha256": "d9359264cd007c520af6636b663690f850269e07f070334530fd8392e24aefd8"
+          },
+          {
+            "path": "/data/mini-k3/data/sft-v2/raw/smoltalk_zh/math.parquet",
+            "rel_path": "math.parquet",
+            "split": "hash",
+            "subsource": "math",
+            "bytes": 86496865,
+            "sha256": "560f977149665c8de88391bcb7434ef3b882f7a1def91dc41661c92c6e1248df"
+          },
+          {
+            "path": "/data/mini-k3/data/sft-v2/raw/smoltalk_zh/reasoning.parquet",
+            "rel_path": "reasoning.parquet",
+            "split": "hash",
+            "subsource": "reasoning",
+            "bytes": 208686049,
+            "sha256": "c7dfed99d87afb2dcf94c9e8c5caa901452fc542eb9baf1ff96ecc4408b276e4"
+          }
+        ]
+      },
+      "sharegpt_zh": {
+        "upstream_repo": "shareAI/ShareGPT-Chinese-English-90k",
+        "upstream_revision": "3d4c1c60b786129304a952f78b27b2d74e1f87c2",
+        "mirror_backend": "modelscope",
+        "mirror_repo": "AI-ModelScope/ShareGPT-Chinese-English-90k",
+        "license": "Apache-2.0",
+        "license_notes": "Explicit YAML `license: apache-2.0` on HuggingFace & ModelScope; SHA256 bit-for-bit verified against HF commit.",
+        "files": [
+          {
+            "path": "/data/mini-k3/data/sft-v2/raw/sharegpt_zh/sharegpt_jsonl/common_zh_70k.jsonl",
+            "rel_path": "sharegpt_jsonl/common_zh_70k.jsonl",
+            "split": "hash",
+            "subsource": "common_zh_70k",
+            "bytes": 482586482,
+            "sha256": "a78dfae704e5ca29f18b881b0d298f4bf401093bf33d4ea993dd5728e591c565"
+          },
+          {
+            "path": "/data/mini-k3/data/sft-v2/raw/sharegpt_zh/sharegpt_jsonl/computer_zh_26k(fixed).jsonl",
+            "rel_path": "sharegpt_jsonl/computer_zh_26k(fixed).jsonl",
+            "split": "hash",
+            "subsource": "computer_zh_26k",
+            "bytes": 81015480,
+            "sha256": "2ea84731cf825ce0dc151c4c3e7d25ab29da18eab88f5318af6d9aa42b069309"
+          }
+        ]
+      }
+    }
+  },
+  "decontamination_report": {
+    "benchmark_13grams_path": "/data/mini-k3/data/prepared-v2-supplement-v2/benchmarks/13grams.json.gz",
+    "benchmark_13grams_sha256": "8e1b0426827e05b0c2867098b59d4fba366057b40d74460e328e588ebaf15168",
+    "index_report": {
+      "rows": {
+        "mmlu": 13937,
+        "arc": 3548,
+        "hellaswag": 10042,
+        "winogrande": 1267,
+        "piqa": 1838,
+        "gsm8k": 1319,
+        "humaneval": 164
+      },
+      "covered_rows": {
+        "mmlu": 10772,
+        "arc": 2453,
+        "hellaswag": 9787,
+        "winogrande": 1267,
+        "piqa": 1024,
+        "gsm8k": 1319,
+        "humaneval": 164
+      },
+      "ngrams": {
+        "prose": 1507360,
+        "code": 23611
+      },
+      "n": 13,
+      "status": "complete",
+      "benchmark_sha256": "22233116355a8a710c77da056b9d388da73a551cfb5d034363a02fde822245f0",
+      "index_sha256": "8e1b0426827e05b0c2867098b59d4fba366057b40d74460e328e588ebaf15168",
+      "script_sha256": "5ddda188ffe0a52962d75fd7c2d089a3e1d8f381b3675c42664d8ca111aa0c9b",
+      "normalization": "NFKC+casefold prose words/Han characters; case-sensitive code lexemes; exact hit verification"
+    },
+    "prose_13grams": 1507360,
+    "code_13grams": 23611,
+    "script_sha256": "4da441f9ee9c22f0485c0d01335d00f32942a9c075859da00f722ec7885c4aae",
+    "sources": {
+      "ultrachat_200k": {
+        "checked_documents": 230451,
+        "removed_contaminated": 497,
+        "contamination_rate_pct": 0.2157,
+        "hits_by_benchmark": {
+          "code": 457,
+          "prose": 40
+        }
+      },
+      "smoltalk_zh": {
+        "checked_documents": 138402,
+        "removed_contaminated": 999,
+        "contamination_rate_pct": 0.7218,
+        "hits_by_benchmark": {
+          "code": 996,
+          "prose": 3
+        }
+      },
+      "sharegpt_zh": {
+        "checked_documents": 93302,
+        "removed_contaminated": 353,
+        "contamination_rate_pct": 0.3783,
+        "hits_by_benchmark": {
+          "code": 353
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-16",
+  "stage": "dpo",
+  "hardware": "3x Tesla V100-SXM2-32GB (GPU 0/1/2 at 255W, GPU 3 Prohibited/150W)",
+  "base_checkpoint": "/data/mini-k3/checkpoints/alignment-sft-v2/best",
+  "output_checkpoint": "/data/mini-k3/checkpoints/alignment-dpo",
+  "best_checkpoint": "/data/mini-k3/checkpoints/alignment-dpo/best",
+  "manifest": "/data/mini-k3/data/sft-v2/MANIFEST.json",
+  "manifest_sha256": "30e696917b2d4bf8ba674ad0676434a2545e50de140259bf754ee00b58cc0a9e",
+  "preference_source": "ultrafeedback (argilla/ultrafeedback-binarized-preferences-cleaned, MIT)",
+  "training": {
+    "start_cst": "2026-12-16 02:24:56",
+    "end_cst": "2026-12-16 12:09:00",
+    "duration_hours": 9.73,
+    "epochs": 1.0,
+    "updates": 1247,
+    "pairs_seen": 59856,
+    "tokens_total": 50724373,
+    "dpo_beta": 0.1,
+    "dpo_length_norm": false,
+    "sft_loss_weight": 0.05,
+    "no_balancer": true,
+    "fp16_skips": 0,
+    "peak_alloc_gib": 24.54,
+    "peak_reserved_gib": 26.00,
+    "blackbox_samples": 16951,
+    "power_3gpu_mean_w": 362.8,
+    "power_3gpu_p95_w": 502.4,
+    "power_3gpu_max_w": 891.9,
+    "power_4gpu_incl_idle_mean_w": 404.3,
+    "power_4gpu_incl_idle_p95_w": 543.7,
+    "power_4gpu_incl_idle_max_w": 933.0,
+    "max_gpu_temps_c": [64.0, 60.0, 57.0, 36.0],
+    "max_host_ipmi_w": 196.0,
+    "volatile_ecc_uncorrected": [0, 0, 0, 0],
+    "val_trajectory_300pairs": {
+      "init": {"dpo_loss": 0.6929, "acc": 0.540, "margin": 0.0012, "chosen_nll": 2.3302, "kl": 0.0004},
+      "update_100": {"dpo_loss": 0.6060, "acc": 0.720, "margin": 0.2219, "chosen_nll": 2.3316, "kl": 0.0076},
+      "update_200": {"dpo_loss": 0.5584, "acc": 0.733, "margin": 0.4286, "chosen_nll": 2.3481, "kl": 0.0478},
+      "update_400": {"dpo_loss": 0.5212, "acc": 0.727, "margin": 0.6434, "chosen_nll": 2.3206, "kl": 0.1978},
+      "update_700": {"dpo_loss": 0.5001, "acc": 0.740, "margin": 0.7571, "chosen_nll": 2.2950, "kl": 2.8060},
+      "update_1000": {"dpo_loss": 0.4928, "acc": 0.760, "margin": 0.8085, "chosen_nll": 2.2748, "kl": 5.1342},
+      "update_1247": {"dpo_loss": 0.4882, "acc": 0.767, "margin": 0.8237, "chosen_nll": 2.2724, "kl": 4.9417}
+    }
+  },
+  "rule8_retention": {
+    "cache_equivalence_cuda": {"passed": true, "max_abs_diff": 4.47e-7, "full_1_15b_multiturn_exact_10step": true},
+    "niah_5depths_x_10samples_seed1234": {
+      "2048": "50/50 (100.0%)",
+      "4096": "50/50 (100.0%)",
+      "8192": "48/50 (96.0%)",
+      "total": "148/150 (98.7%)"
+    }
+  },
+  "four_way_head_to_head_benchmarks_seed42": {
+    "lc8k_step000150_best": {
+      "piqa_400_norm": 68.25,
+      "arc_easy_400_norm": 54.50,
+      "winogrande_400_norm": 53.00,
+      "hellaswag_400_norm": 34.50,
+      "mean_4bench_norm": 52.56,
+      "mmlu_500_raw": 21.80,
+      "mmlu_500_chat": 22.00,
+      "pretrain_val_ppl": {"2048": 14.37, "4096": 13.77, "8192": 13.22}
+    },
+    "alignment_sft_v1_final": {
+      "piqa_400_norm": 67.25,
+      "arc_easy_400_norm": 52.25,
+      "winogrande_400_norm": 50.75,
+      "hellaswag_400_norm": 34.00,
+      "mean_4bench_norm": 51.06,
+      "mmlu_500_raw": 23.00,
+      "mmlu_500_chat": 21.60,
+      "pretrain_val_ppl": {"2048": 15.45, "4096": 14.86, "8192": 14.25}
+    },
+    "alignment_sft_v2_best": {
+      "piqa_400_norm": 66.75,
+      "arc_easy_400_norm": 52.00,
+      "winogrande_400_norm": 52.75,
+      "hellaswag_400_norm": 35.50,
+      "mean_4bench_norm": 51.75,
+      "mmlu_500_raw": 22.80,
+      "mmlu_500_chat": 21.80,
+      "pretrain_val_ppl": {"2048": 16.67, "4096": 16.00, "8192": 15.52}
+    },
+    "alignment_dpo_best": {
+      "piqa_400_norm": 67.00,
+      "arc_easy_400_norm": 53.25,
+      "winogrande_400_norm": 52.00,
+      "hellaswag_400_norm": 35.00,
+      "mean_4bench_norm": 51.81,
+      "mmlu_500_raw": 24.20,
+      "mmlu_500_chat": 21.60,
+      "pretrain_val_ppl": {"2048": 16.69, "4096": 16.02, "8192": 15.56}
+    }
+  },
+  "qualitative_multiturn_8scenarios": {
+    "greedy_eos_stop_rate": "1/19 (5.3%)",
+    "default_temp06_rep10_eos_stop_rate": "9/19 (47.4%)",
+    "rep_penalty_112_eos_stop_rate": "5/19 (26.3%)",
+    "strengths": [
+      "Highest post-training benchmark score (4-bench norm mean 51.81%, MMLU-500 raw 24.20% +1.40 pp vs SFT v2 / +2.40 pp vs 8K base).",
+      "Strongest 3-turn entity recall in S1 (retained Luna, Mochi, and Seattle across all 3 turns) and richer Markdown-structured Chinese travel plans in S7.",
+      "76.7% held-out UltraFeedback preference accuracy (+22.7 pp over SFT v2) with lower chosen_nll (2.3302 -> 2.2724) and 98.7% 2K/4K/8K NIAH."
+    ],
+    "tradeoffs_and_root_cause": [
+      "Unnormalized DPO (--dpo_length_norm=False) on UltraFeedback (where chosen responses are longer than rejected) plus the historical tokenize_v2.encode_preference newline-before-EOS mismatch caused strong verbosity bias: the model elaborates into long structured answers past max_new=180 and breaks strict brevity/count constraints (e.g. S8 wrote 3 correct vegetables then appended an encyclopedia section).",
+      "Recommendation: keep alignment-sft-v2/best as the primary concise EN+ZH multi-turn chat checkpoint (89.5% EOS stop rate with rep_penalty=1.12, crisp format constraints) and alignment-dpo/best for detailed/benchmark-strong outputs; optional DPO v2 can enable --dpo_length_norm with SFT-template-aligned bilingual preferences."
+    ]
+  },
+  "remote_logs": "/data/mini-k3/logs/eval-dpo-20261216"
+}

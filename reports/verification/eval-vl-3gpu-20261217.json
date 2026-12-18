@@ -1,0 +1,1236 @@
+{
+  "date": "2026-12-17",
+  "route": "Route B (MoonViT-V2 Built-in Vision Tower Awakening, zero model_code_sha256 edits)",
+  "model_code_sha256": "3e291ca2d6dad2efd2f36466697ced9fb1ea74e65ab8d1af8a4436b256b80c89",
+  "dataset_manifest": "/data/mini-k3/data/vl-v1/MANIFEST.json",
+  "dataset_manifest_sha256": "e09f365d13f215483b830d058c9ca806495aa5928beb512b8c7d6ff980b961c3",
+  "hardware_power_policy": "GPU 0/1/2: 245W Default (735W) + GPU 3: 150W Prohibited (~41.2W idle) = 776W <= 780W",
+  "training_telemetry": {
+    "stage1_v2_frozen_llm": {
+      "checkpoint": "/data/mini-k3/checkpoints/alignment-vl-stage1/best",
+      "updates": 644,
+      "epochs": 2.0,
+      "precision": "FP32 (--no-amp)",
+      "trainable_params": {
+        "vision": 17345536,
+        "llm": 0
+      },
+      "skips": 0,
+      "val_macro_lm_init": 3.329,
+      "val_macro_lm_best": 2.3356,
+      "best_update": 644,
+      "peak_vram_gib": [
+        9.02,
+        12.61
+      ],
+      "power_4gpu": {
+        "samples": 4299,
+        "mean_w": 479.1,
+        "p95_w": 646.6,
+        "max_w": 938.9,
+        "over_780w_single_samples": 29,
+        "max_temps_c": [
+          69,
+          62,
+          57,
+          37
+        ],
+        "uncorrected_ecc": 0
+      }
+    },
+    "stage2_joint_vl_plus_text_replay": {
+      "checkpoint": "/data/mini-k3/checkpoints/alignment-vl/best",
+      "updates": 398,
+      "epochs": 0.7,
+      "precision": "FP16 AMP (scale=1024, min_scale=1.0)",
+      "trainable_params": {
+        "vision": 17345536,
+        "llm": 1133394364
+      },
+      "source_repeat": {
+        "llava_zh": 3,
+        "llava_en": 3,
+        "aokvqa": 2
+      },
+      "text_replay_ratio": 0.3,
+      "skips": 0,
+      "val_macro_lm_init": 2.3357,
+      "val_macro_lm_best": 2.1724,
+      "best_update": 398,
+      "peak_vram_gib": [
+        20.29,
+        23.44
+      ],
+      "power_4gpu": {
+        "samples": 4984,
+        "mean_w": 370.1,
+        "p95_w": 486.4,
+        "max_w": 910.8,
+        "over_780w_single_samples": 14,
+        "max_temps_c": [
+          61,
+          57,
+          56,
+          36
+        ],
+        "uncorrected_ecc": 0
+      }
+    }
+  },
+  "multimodal_eval": {
+    "base_grpo_untrained_vision": {
+      "checkpoint": "/data/mini-k3/checkpoints/alignment-grpo/best/model.pt",
+      "vl_manifest": "/data/mini-k3/data/vl-v1/MANIFEST.json",
+      "vl_manifest_sha256": "e09f365d13f215483b830d058c9ca806495aa5928beb512b8c7d6ff980b961c3",
+      "elapsed_s": 834.49,
+      "vision_rms_stats": {
+        "vis_rms": 0.3929,
+        "emb_rms": 0.0224
+      },
+      "val_lm_real_vs_blind": {
+        "macro_real_val_lm": 3.305565,
+        "macro_blind_val_lm": 3.308612,
+        "macro_visual_gain_lm": 0.003047,
+        "per_source": {
+          "aokvqa": {
+            "samples": 60,
+            "sup_tokens": 802,
+            "real_val_lm": 4.952321,
+            "blind_val_lm": 4.918158,
+            "visual_gain_lm": -0.034163
+          },
+          "clevr": {
+            "samples": 60,
+            "sup_tokens": 1835,
+            "real_val_lm": 2.444528,
+            "blind_val_lm": 2.445346,
+            "visual_gain_lm": 0.000818
+          },
+          "llava_en": {
+            "samples": 23,
+            "sup_tokens": 4520,
+            "real_val_lm": 2.30905,
+            "blind_val_lm": 2.294972,
+            "visual_gain_lm": -0.014078
+          },
+          "llava_zh": {
+            "samples": 41,
+            "sup_tokens": 5313,
+            "real_val_lm": 4.018818,
+            "blind_val_lm": 4.006696,
+            "visual_gain_lm": -0.012122
+          },
+          "textcaps": {
+            "samples": 60,
+            "sup_tokens": 989,
+            "real_val_lm": 4.769783,
+            "blind_val_lm": 4.861915,
+            "visual_gain_lm": 0.092132
+          },
+          "visual7w": {
+            "samples": 60,
+            "sup_tokens": 828,
+            "real_val_lm": 1.338894,
+            "blind_val_lm": 1.324587,
+            "visual_gain_lm": -0.014307
+          }
+        }
+      },
+      "clevr_closed_vqa": {
+        "source": "clevr",
+        "samples": 80,
+        "real_acc": 0.175,
+        "blind_acc": 0.0625,
+        "visual_gain_acc": 0.1125,
+        "real_eos_rate": 0.25,
+        "examples": [
+          {
+            "question": "Do the blue rubber thing and the block right of the tiny green rubber cube have the same size?\nAnswer the question using a single word or phrase.",
+            "reference": "No.",
+            "pred_real": "Yes, the blue rubber thing and the block right of the tiny green rubber cube",
+            "pred_blind": "The blue rubber thing and the block right of the tiny green rubber cube have the",
+            "real_match": false,
+            "blind_match": false,
+            "eos": false
+          },
+          {
+            "question": "What is the shape of the tiny purple shiny object that is right of the large matte thing in front of the large brown metal sphere?\nAnswer the question using a single word or phrase.",
+            "reference": "Cube.",
+            "pred_real": "The shape of the tiny purple shiny object is a diamond-shaped shape, with a",
+            "pred_blind": "The shape of the tiny purple shiny object right of the large matte thing in front",
+            "real_match": false,
+            "blind_match": false,
+            "eos": false
+          },
+          {
+            "question": "Is there anything else that has the same material as the cyan block?\nAnswer the question using a single word or phrase.",
+            "reference": "No.",
+            "pred_real": "The term \"cyan block\" refers to a type of plastic material that is",
+            "pred_blind": "The cyan block is a material that has the same material as the cyanide molecule",
+            "real_match": false,
+            "blind_match": false,
+            "eos": false
+          },
+          {
+            "question": "Are there an equal number of big shiny objects right of the green block and small blue shiny cylinders?\nAnswer the question using a single word or phrase.",
+            "reference": "Yes.",
+            "pred_real": "Yes, there are an equal number of big shiny objects right of the green block",
+            "pred_blind": "Yes, there are an equal number of big shiny objects right of the green block",
+            "real_match": true,
+            "blind_match": true,
+            "eos": false
+          },
+          {
+            "question": "Is the shape of the thing that is in front of the large cyan matte object the same as  the large cyan rubber thing?\nAnswer the question using a single word or phrase.",
+            "reference": "Yes.",
+            "pred_real": "Yes, the shape of the large cyan rubber object is the same as the shape",
+            "pred_blind": "The shape of the thing that is in front of the large cyan matte object is",
+            "real_match": true,
+            "blind_match": false,
+            "eos": false
+          },
+          {
+            "question": "There is a thing that is the same color as the tiny matte cylinder; what is its material?\nAnswer the question using a single word or phrase.",
+            "reference": "Metal.",
+            "pred_real": "The material of the matte cylinder is a transparent, translucent, and translucent material.",
+            "pred_blind": "The material of the matte cylinder is a combination of metallic and nonmetallic elements",
+            "real_match": false,
+            "blind_match": false,
+            "eos": false
+          }
+        ]
+      },
+      "visual7w_closed_vqa": {
+        "source": "visual7w",
+        "samples": 60,
+        "real_acc": 0.0,
+        "blind_acc": 0.0,
+        "visual_gain_acc": 0.0,
+        "real_eos_rate": 0.6833,
+        "examples": [
+          {
+            "question": "how many lamps are in the image?\nChoices:\nA. Five.\nB. Six.\nC. One.\nD. Two.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "D",
+            "pred_real": "The answer is \"Two\".",
+            "pred_blind": "The image contains five lamps.",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "what is this animal?\nChoices:\nA. A giraffe.\nB. A lion.\nC. A gazelle.\nD. A zebra.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "D",
+            "pred_real": "The animal is a giraffe.",
+            "pred_blind": "The animal is a giraffe.",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "who is driving the bus?\nChoices:\nA. Doctor.\nB. Chauffeur.\nC. Taxidermist.\nD. Driver.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "D",
+            "pred_real": "The driver is driving the bus.",
+            "pred_blind": "The driver is driving the bus.",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "when was the photo taken?\nChoices:\nA. Nighttime.\nB. Christmas.\nC. Day time.\nD. Thanksgiving.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "C",
+            "pred_real": "The photo was taken on a sunny day in December, and the photo was taken",
+            "pred_blind": "The photo was taken on the night of Thanksgiving.",
+            "real_match": false,
+            "blind_match": false,
+            "eos": false
+          },
+          {
+            "question": "who is in the photo?\nChoices:\nA. The woman.\nB. The man.\nC. The children.\nD. The dogs.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "B",
+            "pred_real": "The woman is in the photo.",
+            "pred_blind": "The woman is in the photo.",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "what game is being played?\nChoices:\nA. Ping pong.\nB. Chess.\nC. Checkers.\nD. Tennis.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "D",
+            "pred_real": "The game of ping pong is being played by various countries around the world, including",
+            "pred_blind": "The game of ping pong is being played by the United States tennis team.",
+            "real_match": false,
+            "blind_match": false,
+            "eos": false
+          }
+        ]
+      },
+      "multimodal_cache_parity": {
+        "steps": 10,
+        "exact_token_match": true,
+        "max_logit_diff_fp32": 2.4e-05,
+        "live_fp16_vram_alloc_gib": 5.278,
+        "live_fp16_vram_reserved_gib": 5.445,
+        "live_fp16_gen_tokens": 64,
+        "live_fp16_elapsed_s": 9.644,
+        "live_fp16_tok_per_s": 6.64,
+        "live_fp16_eos": false
+      },
+      "qualitative_samples": {
+        "aokvqa": [
+          {
+            "image": "cad191127ce8b59f374b341ece1f38413c1c57837eda6bd9f2fa8d70a1985b67.jpg",
+            "question": "What is the dog doing?\nAnswer the question using a single word or phrase.",
+            "reference": "surfing.\nRationale: A dog is on surfboard in the water.",
+            "pred_real": "The dog is doing well in the class.",
+            "pred_blind": "The dog is doing something that interests him.",
+            "tokens": 9,
+            "eos": true
+          },
+          {
+            "image": "000a1f7554f951b1228eff2f50798f7cb8d49c3765566fb8cfdcc28f3372f629.jpg",
+            "question": "Around what body part is this person likely to wear the items he holds?\nAnswer the question using a single word or phrase.",
+            "reference": "Neck.",
+            "pred_real": "The person likely to wear the items he holds may be someone who is physically present in their body, such as a nurse or doctor.",
+            "pred_blind": "The person likely to wear the items he holds is a nurse.",
+            "tokens": 27,
+            "eos": true
+          },
+          {
+            "image": "caf67e36644143ba47061b765e2419dba3dd7f980cae8a4a9df41e8c9c5087fe.jpg",
+            "question": "How many watts does a bedside lamp use?\nAnswer the question using a single word or phrase.",
+            "reference": "1.5.\nRationale: There are 1.5 watts.",
+            "pred_real": "A bedside lamp typically uses around 1-2 watts of power, depending on the model and wattage rating. However, this may vary based on factors such as the type of lamp, the size of the bulb, and the temperature settings.",
+            "pred_blind": "A bedside lamp uses a single word or phrase to describe its power usage.",
+            "tokens": 49,
+            "eos": true
+          }
+        ],
+        "clevr": [
+          {
+            "image": "ceb52d3abf848bfa2eef8fa261eafb6367839d08c2de0111eb6dae1257646c6c.jpg",
+            "question": "Does the large matte cylinder have the same color as the big metallic block that is behind the brown object?\nAnswer the question using a single word or phrase.",
+            "reference": "No.",
+            "pred_real": "Yes, the large matte cylinder has a similar color to the big metallic block. The black color of the larger object is due to the presence of the metallic layer between them.",
+            "pred_blind": "The large matte cylinder has the same color as the big metallic block, but it is not visible in this image. The large matte cylinder does not have any significant differences between the two objects.",
+            "tokens": 35,
+            "eos": true
+          },
+          {
+            "image": "d6802c46979c5758fad5fb59bae7c87b99ed385de7c170ef81332688259d8438.jpg",
+            "question": "How many other green cylinders have the same material as the small green cylinder?\nAnswer the question using a single word or phrase.",
+            "reference": "0.",
+            "pred_real": "The answer is: 2",
+            "pred_blind": "There are two green cylinders with the same material as the small green cylinder.",
+            "tokens": 7,
+            "eos": true
+          },
+          {
+            "image": "764c04ffa32e716a548dabd80cba3e9bb6d75fd6f29ed66ba25828c7b4194351.jpg",
+            "question": "The small shiny object that is right of the tiny purple shiny ball has what shape?\nAnswer the question using a single word or phrase.",
+            "reference": "Cube.",
+            "pred_real": "The small shiny object that is right of the tiny purple ball has a shape similar to a diamond.",
+            "pred_blind": "The small shiny object that is right of the tiny purple shiny ball has what shape.",
+            "tokens": 20,
+            "eos": true
+          }
+        ],
+        "llava_en": [
+          {
+            "image": "951d271e886857eeb7196a5e562202bba9f516d105d578785eeafcb2b862a12f.jpg",
+            "question": "What do you think is going on in this snapshot?",
+            "reference": "In the image, there are two men standing close to each other next to a white truck. It appears that one of the men is a fireman, while the other could be an officer. The white truck is filled with various items, making it look like a load of junk or rubbish. \n",
+            "pred_real": "The author is discussing the impact of social media on their daily life. They mention how they use it to stay connected with friends and family, share photos and videos, and engage in conversations about various topics related to their lives.",
+            "pred_blind": "The author is experiencing a significant shift in their perspective, as they see the world from an entirely different angle. They realize that their own emotions and thoughts are affecting them negatively, leading to fee",
+            "tokens": 45,
+            "eos": true
+          },
+          {
+            "image": "b31360565a13d7cf31ac7fb20e47718bd8fb560ca594cf97e98db6ba5ba0bc81.jpg",
+            "question": "How might the person's work efficiency be affected in this workspace?",
+            "reference": "The person's work efficiency in this cluttered workspace might be affected by the numerous personal items and distractions surrounding their laptop. The presence of pictures, toys, and several small figurines on the desk could divert the individual's attention",
+            "pred_real": "The person's work efficiency can be affected in several ways due to their workload, such as the time spent on tasks or the amount of time they spend working. Additionally, the environment and surroundings may also affect productivity levels. Therefore, it is essential for managers to consider factors like the workspace",
+            "pred_blind": "The person's work efficiency may be affected in this workspace due to the fact that they are working with a large number of tasks, which can lead to frustration and burnout. Additionally, their workload may increase as t",
+            "tokens": 72,
+            "eos": true
+          },
+          {
+            "image": "7d56df548add5fdf3a591ee631b29909cedfc3c9bf530828d94e0518b86a8e13.jpg",
+            "question": "What potential safety concern should be addressed in this kitchen?",
+            "reference": "A potential safety concern in this kitchen is the oven with its door open, located in the middle of the kitchen. An open oven door can be a hazard because it presents the risk of burns if someone accidentally touches the door's hot surface, trips over it, or c",
+            "pred_real": "The potential safety concern in this kitchen is the possibility of fire or explosion. The stove and utensils should be designed to withstand high temperatures, as well as ensure that they are not damaged by heat sources such as candles or hot plates. Additionally, it is recommended to use a non-stick surface for cookin",
+            "pred_blind": "The kitchen should have a designated area for cleaning and sanitization, such as an area with a sink or shower. The bathroom should also be equipped with proper lighting to ensure that guests can see the food items befor",
+            "tokens": 67,
+            "eos": true
+          }
+        ],
+        "llava_zh": [
+          {
+            "image": "cd36a8ea4826f9e118df1c863941835bf5727e36bc042022e597924f818c7cdc.jpg",
+            "question": "那辆橘白相间的卡车是做什么用的？",
+            "reference": "这辆橙色和白色的卡车在其背后配备了升降机或起重机，表明它是为各种任务而设计的，如搬运和运输重物、协助建筑工作、帮助维修工作（例如修理电线杆或进入高处）。 根据具体类型的升降机或吊车，该卡车可以提供不同行业和任务方面的支持，并能在不同情况下提供灵活性和效率。",
+            "pred_real": "橘白相间的卡车是一种专门设计用于运输重型和重型机械（如卡车、推土机）的专用车辆。它通常配备有先进的发动机、悬挂系统和制动系统，以确保在紧急情况下能够高效运行。",
+            "pred_blind": "橘白相间的卡车是用于运输和搬运重型机械，如汽车、火车等。它通常设计为长而窄的，便于在狭窄的空间内快速移动和搬运货物。",
+            "tokens": 45,
+            "eos": true
+          },
+          {
+            "image": "6acbde3cb64e80b1c836b56f7cc9b3db0bc1e4deff5112bc514637866358519f.jpg",
+            "question": "图像中描绘的是哪种类型的车辆？",
+            "reference": "图片显示的是一辆雪车，这是一种专门为在冰雪上行驶而装备的旅游大巴。",
+            "pred_real": "在计算机视觉中，图像中的物体被表示为像素（Pixel），每个像素包含颜色信息。这些像素可以包括颜色通道、颜色空间和其他相关属性。",
+            "pred_blind": "图像中的车辆通常指的是一辆用于特定用途的机械装置，如汽车、摩托车或重型卡车。这些车辆的设计和性能取决于其特定的功能和应用场景。",
+            "tokens": 34,
+            "eos": true
+          },
+          {
+            "image": "944a3dd64a9db5a4b2e327239291ccb01749877ad499c55614c849e489a8f7af.jpg",
+            "question": "当这对夫妇结束在伞下的时光享受后，他们会做些什么呢？",
+            "reference": "当这对情侣在伞下享受完这段时光后，他们可能会决定去附近的一张餐桌吃一顿饭或喝一杯饮料。考虑到有些餐桌上有杯子，这个地点很可能是一家户外咖啡厅或者类似的场所。这是他们外出活动中合适的下一步，因为他们可以一边享用美味佳肴、一杯咖啡甚至一份甜点，一边继续共度美好时光。",
+            "pred_real": "当这对夫妇结束在伞下的时光，他们会开始享受与伴侣一起度过美好时光的乐趣。这可以是参加家庭活动、散步或进行户外活动，这些活动有助于增进彼此之间的情感联系。",
+            "pred_blind": "当这对夫妇结束在伞下的时光享受后，他们会做些什么呢？这可能包括：\n\n1. **整理房间**：将旧衣物、书籍和其他物品归位，确保它们整洁有序。\n2. **清理垃圾**：清理房间内的垃圾和杂物，保持环境整洁。\n3. **准备晚餐**：为晚餐准备食物，确保营养均衡。\n4. **休息与放松**：安排一些轻松的活动时间，如散步或阅读，帮助夫妇放松心情。\n5. **感谢",
+            "tokens": 40,
+            "eos": true
+          }
+        ],
+        "textcaps": [
+          {
+            "image": "9f71622cbbaa22c8b04b0153919a94659d4dfe4d9659ba424212a151f7598114.jpg",
+            "question": "Provide a one-sentence caption for the provided image.",
+            "reference": "The book is called Cold Hand in Mine and appears to be about strange stories.",
+            "pred_real": "The sun shines brightly in the sky, casting a warm glow over the city. The buildings are adorned with colorful murals and intricate carvings, creating an unforgettable scene for visitors to enjoy.",
+            "pred_blind": "The image depicts a man standing in front of a large, colorful mirror. The light reflecting off the surface creates an ethereal effect that fills the room with a sense of awe and wonder.",
+            "tokens": 38,
+            "eos": true
+          },
+          {
+            "image": "52936dd594f53ba9889277cbc8a0e0cba68c576515517288e44cdaefbc0a3450.jpg",
+            "question": "Provide a one-sentence caption for the provided image.",
+            "reference": "The truck is painted with Van Gogh Vodka ads.",
+            "pred_real": "The image shows a group of people gathered around a table, their faces obscured by the darkness. The caption reads \"This is a photo of a group of friends gathered for dinner.\" The author emphasizes that this is not just a casual gathering but also an opportunity to socialize and share experiences.",
+            "pred_blind": "The image depicts a man standing in front of a large, colorful mirror. The light reflecting off the surface creates an ethereal effect that fills the room with a sense of awe and wonder.",
+            "tokens": 58,
+            "eos": true
+          },
+          {
+            "image": "9c88e3f68e8c5f5d8edc8496d8d0a3caa25829a76bc6d4a8f4632dcf2d33a514.jpg",
+            "question": "Provide a one-sentence caption for the provided image.",
+            "reference": "The small RIP headstones were on the table on display.",
+            "pred_real": "The image features a woman holding a bottle of wine, surrounded by the words \"Vinegar and Wine\" written in bold letters. The text reads: \"This is a recipe for perfect wine.\" The caption emphasizes that this wine has been made using fresh ingredients and is free from harsh chemicals.",
+            "pred_blind": "The image depicts a man standing in front of a large, colorful mirror. The light reflecting off the surface creates an ethereal effect that fills the room with a sense of awe and wonder.",
+            "tokens": 59,
+            "eos": true
+          }
+        ],
+        "visual7w": [
+          {
+            "image": "917cda084de827efaaee0c293bdeb9d3b3b8b14c7b0495b601b02338db54d87a.jpg",
+            "question": "what is the man doing?\nChoices:\nA. Skateboarding.\nB. Skiing.\nC. Running.\nD. Walking.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "A",
+            "pred_real": "The man doing the walking is Skateboarding.",
+            "pred_blind": "The man doing the choice is Skateboarding.",
+            "tokens": 10,
+            "eos": true
+          },
+          {
+            "image": "f03ec101c1541a3406f550d9c7e2e966122995184847ca2adc4d280b6094c593.jpg",
+            "question": "what is the man riding?\nChoices:\nA. Bicycle.\nB. Motorcycle.\nC. Segway.\nD. Scooter.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "A",
+            "pred_real": "The man riding the motorcycle is a bicycle.",
+            "pred_blind": "The man riding is a motorcycle.",
+            "tokens": 9,
+            "eos": true
+          },
+          {
+            "image": "ec3c90a482c93e2a2cd7b72d1e341d15ebcf549f3f1cdb8ca1d08d001aec4b4e.jpg",
+            "question": "what has a cushion in it?\nChoices:\nA. Couch.\nB. Table.\nC. Foot rest.\nD. Bar chair.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "D",
+            "pred_real": "A. Couch",
+            "pred_blind": "A. Couch",
+            "tokens": 4,
+            "eos": true
+          }
+        ]
+      }
+    },
+    "stage1_best": {
+      "checkpoint": "/data/mini-k3/checkpoints/alignment-vl-stage1/best/model.pt",
+      "vl_manifest": "/data/mini-k3/data/vl-v1/MANIFEST.json",
+      "vl_manifest_sha256": "e09f365d13f215483b830d058c9ca806495aa5928beb512b8c7d6ff980b961c3",
+      "elapsed_s": 535.2,
+      "vision_rms_stats": {
+        "vis_rms": 0.27921,
+        "emb_rms": 0.0224
+      },
+      "val_lm_real_vs_blind": {
+        "macro_real_val_lm": 2.321719,
+        "macro_blind_val_lm": 3.308612,
+        "macro_visual_gain_lm": 0.986893,
+        "per_source": {
+          "aokvqa": {
+            "samples": 60,
+            "sup_tokens": 802,
+            "real_val_lm": 2.849821,
+            "blind_val_lm": 4.918158,
+            "visual_gain_lm": 2.068337
+          },
+          "clevr": {
+            "samples": 60,
+            "sup_tokens": 1835,
+            "real_val_lm": 0.385777,
+            "blind_val_lm": 2.445346,
+            "visual_gain_lm": 2.059569
+          },
+          "llava_en": {
+            "samples": 23,
+            "sup_tokens": 4520,
+            "real_val_lm": 2.279915,
+            "blind_val_lm": 2.294972,
+            "visual_gain_lm": 0.015057
+          },
+          "llava_zh": {
+            "samples": 41,
+            "sup_tokens": 5313,
+            "real_val_lm": 3.969158,
+            "blind_val_lm": 4.006696,
+            "visual_gain_lm": 0.037538
+          },
+          "textcaps": {
+            "samples": 60,
+            "sup_tokens": 989,
+            "real_val_lm": 3.938878,
+            "blind_val_lm": 4.861915,
+            "visual_gain_lm": 0.923037
+          },
+          "visual7w": {
+            "samples": 60,
+            "sup_tokens": 828,
+            "real_val_lm": 0.506765,
+            "blind_val_lm": 1.324587,
+            "visual_gain_lm": 0.817822
+          }
+        }
+      },
+      "clevr_closed_vqa": {
+        "source": "clevr",
+        "samples": 80,
+        "real_acc": 0.475,
+        "blind_acc": 0.0625,
+        "visual_gain_acc": 0.4125,
+        "real_eos_rate": 1.0,
+        "examples": [
+          {
+            "question": "Do the blue rubber thing and the block right of the tiny green rubber cube have the same size?\nAnswer the question using a single word or phrase.",
+            "reference": "No.",
+            "pred_real": "Yes.",
+            "pred_blind": "The blue rubber thing and the block right of the tiny green rubber cube have the",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "What is the shape of the tiny purple shiny object that is right of the large matte thing in front of the large brown metal sphere?\nAnswer the question using a single word or phrase.",
+            "reference": "Cube.",
+            "pred_real": "Sphere.",
+            "pred_blind": "The shape of the tiny purple shiny object right of the large matte thing in front",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "Is there anything else that has the same material as the cyan block?\nAnswer the question using a single word or phrase.",
+            "reference": "No.",
+            "pred_real": "No.",
+            "pred_blind": "The cyan block is a material that has the same material as the cyanide molecule",
+            "real_match": true,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "Are there an equal number of big shiny objects right of the green block and small blue shiny cylinders?\nAnswer the question using a single word or phrase.",
+            "reference": "Yes.",
+            "pred_real": "No.",
+            "pred_blind": "Yes, there are an equal number of big shiny objects right of the green block",
+            "real_match": false,
+            "blind_match": true,
+            "eos": true
+          },
+          {
+            "question": "Is the shape of the thing that is in front of the large cyan matte object the same as  the large cyan rubber thing?\nAnswer the question using a single word or phrase.",
+            "reference": "Yes.",
+            "pred_real": "No.",
+            "pred_blind": "The shape of the thing that is in front of the large cyan matte object is",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "There is a thing that is the same color as the tiny matte cylinder; what is its material?\nAnswer the question using a single word or phrase.",
+            "reference": "Metal.",
+            "pred_real": "Metal.",
+            "pred_blind": "The material of the matte cylinder is a combination of metallic and nonmetallic elements",
+            "real_match": true,
+            "blind_match": false,
+            "eos": true
+          }
+        ]
+      },
+      "visual7w_closed_vqa": {
+        "source": "visual7w",
+        "samples": 60,
+        "real_acc": 0.2667,
+        "blind_acc": 0.0,
+        "visual_gain_acc": 0.2667,
+        "real_eos_rate": 0.9833,
+        "examples": [
+          {
+            "question": "how many lamps are in the image?\nChoices:\nA. Five.\nB. Six.\nC. One.\nD. Two.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "D",
+            "pred_real": "B",
+            "pred_blind": "The image contains five lamps.",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "what is this animal?\nChoices:\nA. A giraffe.\nB. A lion.\nC. A gazelle.\nD. A zebra.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "D",
+            "pred_real": "A",
+            "pred_blind": "The animal is a giraffe.",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "who is driving the bus?\nChoices:\nA. Doctor.\nB. Chauffeur.\nC. Taxidermist.\nD. Driver.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "D",
+            "pred_real": "B",
+            "pred_blind": "The driver is driving the bus.",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "when was the photo taken?\nChoices:\nA. Nighttime.\nB. Christmas.\nC. Day time.\nD. Thanksgiving.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "C",
+            "pred_real": "A",
+            "pred_blind": "The photo was taken on the night of Thanksgiving.",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "who is in the photo?\nChoices:\nA. The woman.\nB. The man.\nC. The children.\nD. The dogs.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "B",
+            "pred_real": "D",
+            "pred_blind": "The woman is in the photo.",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "what game is being played?\nChoices:\nA. Ping pong.\nB. Chess.\nC. Checkers.\nD. Tennis.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "D",
+            "pred_real": "A",
+            "pred_blind": "The game of ping pong is being played by the United States tennis team.",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          }
+        ]
+      },
+      "multimodal_cache_parity": {
+        "steps": 10,
+        "exact_token_match": true,
+        "max_logit_diff_fp32": 2.1e-05,
+        "live_fp16_vram_alloc_gib": 5.278,
+        "live_fp16_vram_reserved_gib": 5.537,
+        "live_fp16_gen_tokens": 17,
+        "live_fp16_elapsed_s": 2.639,
+        "live_fp16_tok_per_s": 6.44,
+        "live_fp16_eos": true
+      },
+      "qualitative_samples": {
+        "aokvqa": [
+          {
+            "image": "cad191127ce8b59f374b341ece1f38413c1c57837eda6bd9f2fa8d70a1985b67.jpg",
+            "question": "What is the dog doing?\nAnswer the question using a single word or phrase.",
+            "reference": "surfing.\nRationale: A dog is on surfboard in the water.",
+            "pred_real": "dog.\nRationale: The dog is running on the pavement.",
+            "pred_blind": "The dog is doing something that interests him.",
+            "tokens": 13,
+            "eos": true
+          },
+          {
+            "image": "000a1f7554f951b1228eff2f50798f7cb8d49c3765566fb8cfdcc28f3372f629.jpg",
+            "question": "Around what body part is this person likely to wear the items he holds?\nAnswer the question using a single word or phrase.",
+            "reference": "Neck.",
+            "pred_real": "Bottle.\nRationale: The bottle is a container for the drink.",
+            "pred_blind": "The person likely to wear the items he holds is a nurse.",
+            "tokens": 15,
+            "eos": true
+          },
+          {
+            "image": "caf67e36644143ba47061b765e2419dba3dd7f980cae8a4a9df41e8c9c5087fe.jpg",
+            "question": "How many watts does a bedside lamp use?\nAnswer the question using a single word or phrase.",
+            "reference": "1.5.\nRationale: There are 1.5 watts.",
+            "pred_real": "a bedside lamp uses 1.5 watts.",
+            "pred_blind": "A bedside lamp uses a single word or phrase to describe its power usage.",
+            "tokens": 10,
+            "eos": true
+          }
+        ],
+        "clevr": [
+          {
+            "image": "ceb52d3abf848bfa2eef8fa261eafb6367839d08c2de0111eb6dae1257646c6c.jpg",
+            "question": "Does the large matte cylinder have the same color as the big metallic block that is behind the brown object?\nAnswer the question using a single word or phrase.",
+            "reference": "No.",
+            "pred_real": "Yes.",
+            "pred_blind": "The large matte cylinder has the same color as the big metallic block, but it is not visible in this image. The large matte cylinder does not have any significant differences between the two objects.",
+            "tokens": 2,
+            "eos": true
+          },
+          {
+            "image": "d6802c46979c5758fad5fb59bae7c87b99ed385de7c170ef81332688259d8438.jpg",
+            "question": "How many other green cylinders have the same material as the small green cylinder?\nAnswer the question using a single word or phrase.",
+            "reference": "0.",
+            "pred_real": "0.",
+            "pred_blind": "There are two green cylinders with the same material as the small green cylinder.",
+            "tokens": 2,
+            "eos": true
+          },
+          {
+            "image": "764c04ffa32e716a548dabd80cba3e9bb6d75fd6f29ed66ba25828c7b4194351.jpg",
+            "question": "The small shiny object that is right of the tiny purple shiny ball has what shape?\nAnswer the question using a single word or phrase.",
+            "reference": "Cube.",
+            "pred_real": "Cube.",
+            "pred_blind": "The small shiny object that is right of the tiny purple shiny ball has what shape.",
+            "tokens": 2,
+            "eos": true
+          }
+        ],
+        "llava_en": [
+          {
+            "image": "951d271e886857eeb7196a5e562202bba9f516d105d578785eeafcb2b862a12f.jpg",
+            "question": "What do you think is going on in this snapshot?",
+            "reference": "In the image, there are two men standing close to each other next to a white truck. It appears that one of the men is a fireman, while the other could be an officer. The white truck is filled with various items, making it look like a load of junk or rubbish. \n",
+            "pred_real": "A computer screen is showing a message \"Welcome to the 21st century\" and it says that you are using a tablet.",
+            "pred_blind": "The author is experiencing a significant shift in their perspective, as they see the world from an entirely different angle. They realize that their own emotions and thoughts are affecting them negatively, leading to fee",
+            "tokens": 26,
+            "eos": true
+          },
+          {
+            "image": "b31360565a13d7cf31ac7fb20e47718bd8fb560ca594cf97e98db6ba5ba0bc81.jpg",
+            "question": "How might the person's work efficiency be affected in this workspace?",
+            "reference": "The person's work efficiency in this cluttered workspace might be affected by the numerous personal items and distractions surrounding their laptop. The presence of pictures, toys, and several small figurines on the desk could divert the individual's attention",
+            "pred_real": "The person's work efficiency may be affected by the way they interact with their workspace. For example, if someone is working in a desk or chair and there are no other objects nearby to assist them, it can make it difficult for them to complete tasks without assistance. This could lead to decreased productivity and an",
+            "pred_blind": "The person's work efficiency may be affected in this workspace due to the fact that they are working with a large number of tasks, which can lead to frustration and burnout. Additionally, their workload may increase as t",
+            "tokens": 96,
+            "eos": false
+          },
+          {
+            "image": "7d56df548add5fdf3a591ee631b29909cedfc3c9bf530828d94e0518b86a8e13.jpg",
+            "question": "What potential safety concern should be addressed in this kitchen?",
+            "reference": "A potential safety concern in this kitchen is the oven with its door open, located in the middle of the kitchen. An open oven door can be a hazard because it presents the risk of burns if someone accidentally touches the door's hot surface, trips over it, or c",
+            "pred_real": "A kitchen with a stove and an oven.\nRationale: The stove is hot, the oven is too warm for cooking. Therefore, it should not be used in this kitchen.",
+            "pred_blind": "The kitchen should have a designated area for cleaning and sanitization, such as an area with a sink or shower. The bathroom should also be equipped with proper lighting to ensure that guests can see the food items befor",
+            "tokens": 36,
+            "eos": true
+          }
+        ],
+        "llava_zh": [
+          {
+            "image": "cd36a8ea4826f9e118df1c863941835bf5727e36bc042022e597924f818c7cdc.jpg",
+            "question": "那辆橘白相间的卡车是做什么用的？",
+            "reference": "这辆橙色和白色的卡车在其背后配备了升降机或起重机，表明它是为各种任务而设计的，如搬运和运输重物、协助建筑工作、帮助维修工作（例如修理电线杆或进入高处）。 根据具体类型的升降机或吊车，该卡车可以提供不同行业和任务方面的支持，并能在不同情况下提供灵活性和效率。",
+            "pred_real": "那辆橘白相间的卡车是Nike。",
+            "pred_blind": "橘白相间的卡车是用于运输和搬运重型机械，如汽车、火车等。它通常设计为长而窄的，便于在狭窄的空间内快速移动和搬运货物。",
+            "tokens": 10,
+            "eos": true
+          },
+          {
+            "image": "6acbde3cb64e80b1c836b56f7cc9b3db0bc1e4deff5112bc514637866358519f.jpg",
+            "question": "图像中描绘的是哪种类型的车辆？",
+            "reference": "图片显示的是一辆雪车，这是一种专门为在冰雪上行驶而装备的旅游大巴。",
+            "pred_real": "图像中显示的是一辆SUV。",
+            "pred_blind": "图像中的车辆通常指的是一辆用于特定用途的机械装置，如汽车、摩托车或重型卡车。这些车辆的设计和性能取决于其特定的功能和应用场景。",
+            "tokens": 8,
+            "eos": true
+          },
+          {
+            "image": "944a3dd64a9db5a4b2e327239291ccb01749877ad499c55614c849e489a8f7af.jpg",
+            "question": "当这对夫妇结束在伞下的时光享受后，他们会做些什么呢？",
+            "reference": "当这对情侣在伞下享受完这段时光后，他们可能会决定去附近的一张餐桌吃一顿饭或喝一杯饮料。考虑到有些餐桌上有杯子，这个地点很可能是一家户外咖啡厅或者类似的场所。这是他们外出活动中合适的下一步，因为他们可以一边享用美味佳肴、一杯咖啡甚至一份甜点，一边继续共度美好时光。",
+            "pred_real": "当这对夫妇结束在伞下的时光时，他们会做些什么呢？这可能包括休息、散步或进行其他活动。他们可能会感到疲惫和沮丧，因为他们没有足够的时间享受这段时光。",
+            "pred_blind": "当这对夫妇结束在伞下的时光享受后，他们会做些什么呢？这可能包括：\n\n1. **整理房间**：将旧衣物、书籍和其他物品归位，确保它们整洁有序。\n2. **清理垃圾**：清理房间内的垃圾和杂物，保持环境整洁。\n3. **准备晚餐**：为晚餐准备食物，确保营养均衡。\n4. **休息与放松**：安排一些轻松的活动时间，如散步或阅读，帮助夫妇放松心情。\n5. **感谢",
+            "tokens": 38,
+            "eos": true
+          }
+        ],
+        "textcaps": [
+          {
+            "image": "9f71622cbbaa22c8b04b0153919a94659d4dfe4d9659ba424212a151f7598114.jpg",
+            "question": "Provide a one-sentence caption for the provided image.",
+            "reference": "The book is called Cold Hand in Mine and appears to be about strange stories.",
+            "pred_real": "A sign that reads \"The New York Times\" on the front cover.",
+            "pred_blind": "The image depicts a man standing in front of a large, colorful mirror. The light reflecting off the surface creates an ethereal effect that fills the room with a sense of awe and wonder.",
+            "tokens": 15,
+            "eos": true
+          },
+          {
+            "image": "52936dd594f53ba9889277cbc8a0e0cba68c576515517288e44cdaefbc0a3450.jpg",
+            "question": "Provide a one-sentence caption for the provided image.",
+            "reference": "The truck is painted with Van Gogh Vodka ads.",
+            "pred_real": "A man is sitting on a bench with his hand on the door of a store.",
+            "pred_blind": "The image depicts a man standing in front of a large, colorful mirror. The light reflecting off the surface creates an ethereal effect that fills the room with a sense of awe and wonder.",
+            "tokens": 17,
+            "eos": true
+          },
+          {
+            "image": "9c88e3f68e8c5f5d8edc8496d8d0a3caa25829a76bc6d4a8f4632dcf2d33a514.jpg",
+            "question": "Provide a one-sentence caption for the provided image.",
+            "reference": "The small RIP headstones were on the table on display.",
+            "pred_real": "A bottle of wine is sitting on a table.",
+            "pred_blind": "The image depicts a man standing in front of a large, colorful mirror. The light reflecting off the surface creates an ethereal effect that fills the room with a sense of awe and wonder.",
+            "tokens": 10,
+            "eos": true
+          }
+        ],
+        "visual7w": [
+          {
+            "image": "917cda084de827efaaee0c293bdeb9d3b3b8b14c7b0495b601b02338db54d87a.jpg",
+            "question": "what is the man doing?\nChoices:\nA. Skateboarding.\nB. Skiing.\nC. Running.\nD. Walking.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "A",
+            "pred_real": "A",
+            "pred_blind": "The man doing the choice is Skateboarding.",
+            "tokens": 2,
+            "eos": true
+          },
+          {
+            "image": "f03ec101c1541a3406f550d9c7e2e966122995184847ca2adc4d280b6094c593.jpg",
+            "question": "what is the man riding?\nChoices:\nA. Bicycle.\nB. Motorcycle.\nC. Segway.\nD. Scooter.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "A",
+            "pred_real": "D",
+            "pred_blind": "The man riding is a motorcycle.",
+            "tokens": 2,
+            "eos": true
+          },
+          {
+            "image": "ec3c90a482c93e2a2cd7b72d1e341d15ebcf549f3f1cdb8ca1d08d001aec4b4e.jpg",
+            "question": "what has a cushion in it?\nChoices:\nA. Couch.\nB. Table.\nC. Foot rest.\nD. Bar chair.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "D",
+            "pred_real": "B",
+            "pred_blind": "A. Couch",
+            "tokens": 2,
+            "eos": true
+          }
+        ]
+      }
+    },
+    "stage2_best": {
+      "checkpoint": "/data/mini-k3/checkpoints/alignment-vl/best/model.pt",
+      "vl_manifest": "/data/mini-k3/data/vl-v1/MANIFEST.json",
+      "vl_manifest_sha256": "e09f365d13f215483b830d058c9ca806495aa5928beb512b8c7d6ff980b961c3",
+      "elapsed_s": 546.32,
+      "vision_rms_stats": {
+        "vis_rms": 0.25268,
+        "emb_rms": 0.02237
+      },
+      "val_lm_real_vs_blind": {
+        "macro_real_val_lm": 2.163747,
+        "macro_blind_val_lm": 2.732822,
+        "macro_visual_gain_lm": 0.569075,
+        "per_source": {
+          "aokvqa": {
+            "samples": 60,
+            "sup_tokens": 802,
+            "real_val_lm": 2.490704,
+            "blind_val_lm": 3.919212,
+            "visual_gain_lm": 1.428507
+          },
+          "clevr": {
+            "samples": 60,
+            "sup_tokens": 1835,
+            "real_val_lm": 0.338227,
+            "blind_val_lm": 1.47835,
+            "visual_gain_lm": 1.140123
+          },
+          "llava_en": {
+            "samples": 23,
+            "sup_tokens": 4520,
+            "real_val_lm": 2.148475,
+            "blind_val_lm": 2.175179,
+            "visual_gain_lm": 0.026704
+          },
+          "llava_zh": {
+            "samples": 41,
+            "sup_tokens": 5313,
+            "real_val_lm": 3.773104,
+            "blind_val_lm": 3.810003,
+            "visual_gain_lm": 0.0369
+          },
+          "textcaps": {
+            "samples": 60,
+            "sup_tokens": 989,
+            "real_val_lm": 3.758642,
+            "blind_val_lm": 4.367285,
+            "visual_gain_lm": 0.608644
+          },
+          "visual7w": {
+            "samples": 60,
+            "sup_tokens": 828,
+            "real_val_lm": 0.47333,
+            "blind_val_lm": 0.646903,
+            "visual_gain_lm": 0.173573
+          }
+        }
+      },
+      "clevr_closed_vqa": {
+        "source": "clevr",
+        "samples": 80,
+        "real_acc": 0.475,
+        "blind_acc": 0.1875,
+        "visual_gain_acc": 0.2875,
+        "real_eos_rate": 1.0,
+        "examples": [
+          {
+            "question": "Do the blue rubber thing and the block right of the tiny green rubber cube have the same size?\nAnswer the question using a single word or phrase.",
+            "reference": "No.",
+            "pred_real": "Yes.",
+            "pred_blind": "The blue rubber thing and the block right of the tiny green rubber cube have the",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "What is the shape of the tiny purple shiny object that is right of the large matte thing in front of the large brown metal sphere?\nAnswer the question using a single word or phrase.",
+            "reference": "Cube.",
+            "pred_real": "Sphere.",
+            "pred_blind": "The shape of the tiny purple shiny object that is right of the large matte thing",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "Is there anything else that has the same material as the cyan block?\nAnswer the question using a single word or phrase.",
+            "reference": "No.",
+            "pred_real": "No.",
+            "pred_blind": "The material that has the same material as the cyan block is a combination of various",
+            "real_match": true,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "Are there an equal number of big shiny objects right of the green block and small blue shiny cylinders?\nAnswer the question using a single word or phrase.",
+            "reference": "Yes.",
+            "pred_real": "No.",
+            "pred_blind": "Yes, there are an equal number of big shiny objects right of the green block",
+            "real_match": false,
+            "blind_match": true,
+            "eos": true
+          },
+          {
+            "question": "Is the shape of the thing that is in front of the large cyan matte object the same as  the large cyan rubber thing?\nAnswer the question using a single word or phrase.",
+            "reference": "Yes.",
+            "pred_real": "No.",
+            "pred_blind": "Yes, the shape of the thing that is in front of the large cyan matte",
+            "real_match": false,
+            "blind_match": true,
+            "eos": true
+          },
+          {
+            "question": "There is a thing that is the same color as the tiny matte cylinder; what is its material?\nAnswer the question using a single word or phrase.",
+            "reference": "Metal.",
+            "pred_real": "Metal.",
+            "pred_blind": "The thing that is the same color as the tiny matte cylinder is a metallic surface",
+            "real_match": true,
+            "blind_match": false,
+            "eos": true
+          }
+        ]
+      },
+      "visual7w_closed_vqa": {
+        "source": "visual7w",
+        "samples": 60,
+        "real_acc": 0.2333,
+        "blind_acc": 0.2167,
+        "visual_gain_acc": 0.0167,
+        "real_eos_rate": 0.9833,
+        "examples": [
+          {
+            "question": "how many lamps are in the image?\nChoices:\nA. Five.\nB. Six.\nC. One.\nD. Two.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "D",
+            "pred_real": "A",
+            "pred_blind": "The image has 5 lamps.",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "what is this animal?\nChoices:\nA. A giraffe.\nB. A lion.\nC. A gazelle.\nD. A zebra.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "D",
+            "pred_real": "A",
+            "pred_blind": "A. A giraffe.",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "who is driving the bus?\nChoices:\nA. Doctor.\nB. Chauffeur.\nC. Taxidermist.\nD. Driver.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "D",
+            "pred_real": "A",
+            "pred_blind": "D. Driver.",
+            "real_match": false,
+            "blind_match": true,
+            "eos": true
+          },
+          {
+            "question": "when was the photo taken?\nChoices:\nA. Nighttime.\nB. Christmas.\nC. Day time.\nD. Thanksgiving.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "C",
+            "pred_real": "A",
+            "pred_blind": "A. Nighttime.",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "who is in the photo?\nChoices:\nA. The woman.\nB. The man.\nC. The children.\nD. The dogs.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "B",
+            "pred_real": "C",
+            "pred_blind": "The woman is in the photo.",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          },
+          {
+            "question": "what game is being played?\nChoices:\nA. Ping pong.\nB. Chess.\nC. Checkers.\nD. Tennis.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "D",
+            "pred_real": "A",
+            "pred_blind": "A. Ping pong.",
+            "real_match": false,
+            "blind_match": false,
+            "eos": true
+          }
+        ]
+      },
+      "multimodal_cache_parity": {
+        "steps": 10,
+        "exact_token_match": true,
+        "max_logit_diff_fp32": 1.6e-05,
+        "live_fp16_vram_alloc_gib": 5.278,
+        "live_fp16_vram_reserved_gib": 5.545,
+        "live_fp16_gen_tokens": 64,
+        "live_fp16_elapsed_s": 9.896,
+        "live_fp16_tok_per_s": 6.47,
+        "live_fp16_eos": false
+      },
+      "qualitative_samples": {
+        "aokvqa": [
+          {
+            "image": "cad191127ce8b59f374b341ece1f38413c1c57837eda6bd9f2fa8d70a1985b67.jpg",
+            "question": "What is the dog doing?\nAnswer the question using a single word or phrase.",
+            "reference": "surfing.\nRationale: A dog is on surfboard in the water.",
+            "pred_real": "Walking.",
+            "pred_blind": "The dog is doing something.",
+            "tokens": 2,
+            "eos": true
+          },
+          {
+            "image": "000a1f7554f951b1228eff2f50798f7cb8d49c3765566fb8cfdcc28f3372f629.jpg",
+            "question": "Around what body part is this person likely to wear the items he holds?\nAnswer the question using a single word or phrase.",
+            "reference": "Neck.",
+            "pred_real": "hand.\nRationale: The person is wearing a shirt that has the word \"hand\" on it.",
+            "pred_blind": "The person likely to wear the items he holds is a man.",
+            "tokens": 21,
+            "eos": true
+          },
+          {
+            "image": "caf67e36644143ba47061b765e2419dba3dd7f980cae8a4a9df41e8c9c5087fe.jpg",
+            "question": "How many watts does a bedside lamp use?\nAnswer the question using a single word or phrase.",
+            "reference": "1.5.\nRationale: There are 1.5 watts.",
+            "pred_real": "two.\nRationale: The bedside lamp is a device that uses electricity to power the light.",
+            "pred_blind": "A bedside lamp uses a single word or phrase.",
+            "tokens": 19,
+            "eos": true
+          }
+        ],
+        "clevr": [
+          {
+            "image": "ceb52d3abf848bfa2eef8fa261eafb6367839d08c2de0111eb6dae1257646c6c.jpg",
+            "question": "Does the large matte cylinder have the same color as the big metallic block that is behind the brown object?\nAnswer the question using a single word or phrase.",
+            "reference": "No.",
+            "pred_real": "Yes.",
+            "pred_blind": "Yes, the large matte cylinder has the same color as the big metallic block.",
+            "tokens": 2,
+            "eos": true
+          },
+          {
+            "image": "d6802c46979c5758fad5fb59bae7c87b99ed385de7c170ef81332688259d8438.jpg",
+            "question": "How many other green cylinders have the same material as the small green cylinder?\nAnswer the question using a single word or phrase.",
+            "reference": "0.",
+            "pred_real": "0.",
+            "pred_blind": "The answer is: 2.",
+            "tokens": 2,
+            "eos": true
+          },
+          {
+            "image": "764c04ffa32e716a548dabd80cba3e9bb6d75fd6f29ed66ba25828c7b4194351.jpg",
+            "question": "The small shiny object that is right of the tiny purple shiny ball has what shape?\nAnswer the question using a single word or phrase.",
+            "reference": "Cube.",
+            "pred_real": "Sphere.",
+            "pred_blind": "The small shiny object that is right of the tiny purple shiny ball has what shape?",
+            "tokens": 2,
+            "eos": true
+          }
+        ],
+        "llava_en": [
+          {
+            "image": "951d271e886857eeb7196a5e562202bba9f516d105d578785eeafcb2b862a12f.jpg",
+            "question": "What do you think is going on in this snapshot?",
+            "reference": "In the image, there are two men standing close to each other next to a white truck. It appears that one of the men is a fireman, while the other could be an officer. The white truck is filled with various items, making it look like a load of junk or rubbish. \n",
+            "pred_real": "The image shows a group of people standing in front of a sign that says \"Welcome to the city.\" The person on the left is wearing a blue shirt and white pants, while the person on the right is wearing a black shirt and red pants. The sign reads \"City of the Future,\" which suggests that this area has become increasingly ",
+            "pred_blind": "The image shows a group of people sitting in front of a large, open window. The sun is shining brightly on the horizon, casting long shadows across the landscape. The person standing at the edge of the window looks down ",
+            "tokens": 77,
+            "eos": true
+          },
+          {
+            "image": "b31360565a13d7cf31ac7fb20e47718bd8fb560ca594cf97e98db6ba5ba0bc81.jpg",
+            "question": "How might the person's work efficiency be affected in this workspace?",
+            "reference": "The person's work efficiency in this cluttered workspace might be affected by the numerous personal items and distractions surrounding their laptop. The presence of pictures, toys, and several small figurines on the desk could divert the individual's attention",
+            "pred_real": "The person's work efficiency might be affected in this workspace due to the presence of a computer monitor and keyboard. The screen can display information that is not easily accessible, such as the time or date of the day, the current location, or any other relevant information. This could lead to an increase in produ",
+            "pred_blind": "The person's work efficiency can be affected in this workspace by several factors. Firstly, the presence of a computer screen or other visual display may affect their productivity and overall performance. A cluttered wor",
+            "tokens": 96,
+            "eos": false
+          },
+          {
+            "image": "7d56df548add5fdf3a591ee631b29909cedfc3c9bf530828d94e0518b86a8e13.jpg",
+            "question": "What potential safety concern should be addressed in this kitchen?",
+            "reference": "A potential safety concern in this kitchen is the oven with its door open, located in the middle of the kitchen. An open oven door can be a hazard because it presents the risk of burns if someone accidentally touches the door's hot surface, trips over it, or c",
+            "pred_real": "The kitchen is equipped with a safety device that can be used to prevent accidents. The device consists of a door, which allows the user to open and close it, and a lid, which prevents any accidental opening or closing of the door.\n\nTo ensure this device works properly, the following steps should be taken:\n\n1. Ensure t",
+            "pred_blind": "The kitchen should be designed to minimize the risk of accidents and injuries. It should have a secure, sturdy door that is easy to open and close, with locks that prevent unauthorized access or use. Additionally, it sho",
+            "tokens": 96,
+            "eos": false
+          }
+        ],
+        "llava_zh": [
+          {
+            "image": "cd36a8ea4826f9e118df1c863941835bf5727e36bc042022e597924f818c7cdc.jpg",
+            "question": "那辆橘白相间的卡车是做什么用的？",
+            "reference": "这辆橙色和白色的卡车在其背后配备了升降机或起重机，表明它是为各种任务而设计的，如搬运和运输重物、协助建筑工作、帮助维修工作（例如修理电线杆或进入高处）。 根据具体类型的升降机或吊车，该卡车可以提供不同行业和任务方面的支持，并能在不同情况下提供灵活性和效率。",
+            "pred_real": "那辆橘白相间的卡车是运输货物和车辆。它有一个大卡车，可以载运各种物品，包括汽车、摩托车、自行车等。这种设计使得卡车成为城市物流中不可或缺的工具。",
+            "pred_blind": "橘白相间的卡车是用于运输和搬运货物的大型车辆。它通常设计为长而宽，可以容纳大量货物，因此非常适合在繁忙的物流环境中使用。",
+            "tokens": 42,
+            "eos": true
+          },
+          {
+            "image": "6acbde3cb64e80b1c836b56f7cc9b3db0bc1e4deff5112bc514637866358519f.jpg",
+            "question": "图像中描绘的是哪种类型的车辆？",
+            "reference": "图片显示的是一辆雪车，这是一种专门为在冰雪上行驶而装备的旅游大巴。",
+            "pred_real": "图中，一辆白色轿车停在停车区旁。",
+            "pred_blind": "图像中的车辆是一辆小型汽车。",
+            "tokens": 10,
+            "eos": true
+          },
+          {
+            "image": "944a3dd64a9db5a4b2e327239291ccb01749877ad499c55614c849e489a8f7af.jpg",
+            "question": "当这对夫妇结束在伞下的时光享受后，他们会做些什么呢？",
+            "reference": "当这对情侣在伞下享受完这段时光后，他们可能会决定去附近的一张餐桌吃一顿饭或喝一杯饮料。考虑到有些餐桌上有杯子，这个地点很可能是一家户外咖啡厅或者类似的场所。这是他们外出活动中合适的下一步，因为他们可以一边享用美味佳肴、一杯咖啡甚至一份甜点，一边继续共度美好时光。",
+            "pred_real": "当这对夫妇结束在伞下的时光享受后，他们会做些什么呢？他们可能会坐在桌子旁休息、聊天或玩玩具。这可能包括散步、阅读或做一些其他活动，如听音乐或看电影。此外，他们还可能准备晚餐或享用午餐，以放松和享受这段时光。",
+            "pred_blind": "当这对夫妇结束在伞下的时光享受后，他们会做些什么呢？他们可能会做一些有趣的事情来庆祝他们的幸福，比如一起散步、看电影或参加派对。此外，他们还可以分享彼此的故事和经历，让这段时光更加难忘。",
+            "tokens": 59,
+            "eos": true
+          }
+        ],
+        "textcaps": [
+          {
+            "image": "9f71622cbbaa22c8b04b0153919a94659d4dfe4d9659ba424212a151f7598114.jpg",
+            "question": "Provide a one-sentence caption for the provided image.",
+            "reference": "The book is called Cold Hand in Mine and appears to be about strange stories.",
+            "pred_real": "A book called The Book of the Dead by John W. Higginson.",
+            "pred_blind": "The image depicts a group of people gathered around a table, their faces painted in bright colors. The caption reads \"The most important thing is to be present and engaged.\" \n\nThis image captures the essence of the speak",
+            "tokens": 17,
+            "eos": true
+          },
+          {
+            "image": "52936dd594f53ba9889277cbc8a0e0cba68c576515517288e44cdaefbc0a3450.jpg",
+            "question": "Provide a one-sentence caption for the provided image.",
+            "reference": "The truck is painted with Van Gogh Vodka ads.",
+            "pred_real": "A sign that says \"The City of the Future\" is on a wall.",
+            "pred_blind": "The image depicts a group of people gathered around a table, their faces painted in bright colors. The caption reads \"The most important thing is to be present and engaged.\" \n\nThis image captures the essence of the speak",
+            "tokens": 16,
+            "eos": true
+          },
+          {
+            "image": "9c88e3f68e8c5f5d8edc8496d8d0a3caa25829a76bc6d4a8f4632dcf2d33a514.jpg",
+            "question": "Provide a one-sentence caption for the provided image.",
+            "reference": "The small RIP headstones were on the table on display.",
+            "pred_real": "A bottle of wine with a label that says \"Vinegar\" on the side.",
+            "pred_blind": "The image depicts a group of people gathered around a table, their faces painted in bright colors. The caption reads \"The most important thing is to be present and engaged.\" \n\nThis image captures the essence of the speak",
+            "tokens": 18,
+            "eos": true
+          }
+        ],
+        "visual7w": [
+          {
+            "image": "917cda084de827efaaee0c293bdeb9d3b3b8b14c7b0495b601b02338db54d87a.jpg",
+            "question": "what is the man doing?\nChoices:\nA. Skateboarding.\nB. Skiing.\nC. Running.\nD. Walking.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "A",
+            "pred_real": "A",
+            "pred_blind": "A. Skateboarding.",
+            "tokens": 2,
+            "eos": true
+          },
+          {
+            "image": "f03ec101c1541a3406f550d9c7e2e966122995184847ca2adc4d280b6094c593.jpg",
+            "question": "what is the man riding?\nChoices:\nA. Bicycle.\nB. Motorcycle.\nC. Segway.\nD. Scooter.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "A",
+            "pred_real": "D",
+            "pred_blind": "B",
+            "tokens": 2,
+            "eos": true
+          },
+          {
+            "image": "ec3c90a482c93e2a2cd7b72d1e341d15ebcf549f3f1cdb8ca1d08d001aec4b4e.jpg",
+            "question": "what has a cushion in it?\nChoices:\nA. Couch.\nB. Table.\nC. Foot rest.\nD. Bar chair.\nAnswer with the option's letter from the given choices directly.",
+            "reference": "D",
+            "pred_real": "A",
+            "pred_blind": "Couch",
+            "tokens": 2,
+            "eos": true
+          }
+        ]
+      }
+    }
+  },
+  "stage2_text_and_rule8_preservation": {
+    "test_cache_equivalence": "3/3 PASSED",
+    "full_1p15b_multiturn_cache_parity": {
+      "exact": true,
+      "steps": 10
+    },
+    "niah_5depth_2k_4k_8k": {
+      "2048": "50/50 (100.0%)",
+      "4096": "50/50 (100.0%)",
+      "8192": "50/50 (100.0%)",
+      "total": "150/150 (100.0%)"
+    },
+    "multiturn_8scenarios_19turns": {
+      "greedy_rep1p0_eos": "18/19 (94.7%)",
+      "default_temp0p6_rep1p0_eos": "15/19 (78.9%)",
+      "rep_penalty_temp0p6_rep1p12_eos": "15/19 (78.9%)"
+    },
+    "benchmarks_seed42": {
+      "piqa_norm": 0.66,
+      "arc_easy_norm": 0.54,
+      "winogrande_norm": 0.5325,
+      "hellaswag_norm": 0.3525,
+      "four_bench_norm_mean": 0.52125,
+      "mmlu_500_raw": 0.246,
+      "mmlu_500_chat": 0.246,
+      "pretrain_val_ppl": {
+        "2048": 16.84,
+        "4096": 16.17,
+        "8192": 15.71
+      }
+    }
+  }
+}

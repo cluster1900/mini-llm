@@ -1,0 +1,1252 @@
+{
+  "captured_at": "2026-12-14",
+  "sources_json": {
+    "policy": "public_only_fixed_quota",
+    "target_tokens": 10000007168,
+    "sources": [
+      {
+        "name": "fineweb-edu",
+        "dataset": "HuggingFaceFW/fineweb-edu",
+        "split": "train",
+        "weight_stable": 0.45,
+        "weight_decay": 0.3
+      },
+      {
+        "name": "culturax",
+        "dataset": "uonlp/CulturaX",
+        "split": "en,zh",
+        "weight_stable": 0.15,
+        "weight_decay": 0.1
+      },
+      {
+        "name": "dolma",
+        "dataset": "allenai/dolma",
+        "split": "train",
+        "weight_stable": 0.1,
+        "weight_decay": 0.1
+      },
+      {
+        "name": "finemath",
+        "dataset": "HuggingFaceTB/finemath",
+        "split": "train",
+        "weight_stable": 0.03,
+        "weight_decay": 0.12
+      },
+      {
+        "name": "open-web-math",
+        "dataset": "open-web-math/open-web-math",
+        "split": "train",
+        "weight_stable": 0.02,
+        "weight_decay": 0.08
+      },
+      {
+        "name": "code-python",
+        "dataset": "bigcode/starcoderdata",
+        "split": "train",
+        "weight_stable": 0.1,
+        "weight_decay": 0.25
+      },
+      {
+        "name": "cosmopedia",
+        "dataset": "HuggingFaceTB/cosmopedia",
+        "split": "train",
+        "weight_stable": 0.15,
+        "weight_decay": 0.05
+      }
+    ]
+  },
+  "selected_training_sources": {
+    "policy": "fixed_selected_training_quota",
+    "target": "Mini-K3 pretraining + SFT/RM/DPO data only",
+    "sources": {
+      "fineweb-edu": {
+        "role": "pretrain",
+        "repo": "HuggingFaceFW/fineweb-edu",
+        "backend": "modelscope",
+        "target_raw_bytes": 4641000000
+      },
+      "chinese-fineweb-edu": {
+        "role": "pretrain",
+        "repo": "opencsg/chinese-fineweb-edu",
+        "backend": "modelscope",
+        "target_raw_bytes": 4832000000
+      },
+      "cosmopedia": {
+        "role": "pretrain",
+        "repo": "AI-ModelScope/chinese-cosmopedia",
+        "backend": "modelscope",
+        "target_raw_bytes": 4856000000
+      },
+      "finemath": {
+        "role": "pretrain",
+        "repo": "HuggingFaceTB/finemath",
+        "backend": "modelscope",
+        "target_raw_bytes": 10000000000
+      },
+      "open-web-math": {
+        "role": "pretrain",
+        "repo": "open-web-math/open-web-math",
+        "backend": "hf-mirror",
+        "target_raw_bytes": 10000000000
+      },
+      "dolma-body": {
+        "role": "pretrain",
+        "repo": "modelscope/dolma",
+        "backend": "modelscope",
+        "target_raw_bytes": 10000000000
+      },
+      "code-python": {
+        "role": "pretrain",
+        "repo": "HuggingFaceCode/stack-v3-train",
+        "backend": "modelscope",
+        "target_raw_bytes": 4797000000
+      },
+      "openassistant": {
+        "role": "sft",
+        "repo": "OpenAssistant/oasst1",
+        "backend": "hf-mirror",
+        "target_raw_bytes": 232000000
+      },
+      "openhermes": {
+        "role": "sft",
+        "repo": "teknium/OpenHermes-2.5",
+        "backend": "hf-mirror",
+        "target_raw_bytes": 1937000000
+      },
+      "openr1": {
+        "role": "sft",
+        "repo": "open-r1/OpenR1-Math-220k",
+        "backend": "hf-mirror",
+        "target_raw_bytes": 13000000000
+      },
+      "ultrafeedback": {
+        "role": "preference",
+        "repo": "argilla/ultrafeedback-binarized-preferences-cleaned",
+        "backend": "hf-mirror",
+        "target_raw_bytes": 144000000
+      }
+    }
+  },
+  "source_review": {
+    "schema_version": 2,
+    "status": "passed",
+    "generated_at": "2026-09-17T03:54:18.832895+00:00",
+    "scope": "Selected sources; OpenHermes limited to the user-approved, hash-bound Glaive/MetaMath SFT candidate",
+    "sources": {
+      "fineweb-edu": {
+        "repo": "HuggingFaceFW/fineweb-edu",
+        "revision": "master",
+        "license": "ODC-By 1.0",
+        "training_approved": true,
+        "license_review_status": "passed",
+        "evidence": [
+          "/data/mini-k3/data/raw/fineweb-edu/INVENTORY.json",
+          "dataset card license=odc-by"
+        ]
+      },
+      "chinese-fineweb-edu": {
+        "repo": "opencsg/chinese-fineweb-edu",
+        "revision": "master",
+        "license": "Apache-2.0",
+        "training_approved": true,
+        "license_review_status": "passed",
+        "evidence": [
+          "/data/mini-k3/data/raw/culturax/INVENTORY.json",
+          "dataset card license=apache-2.0"
+        ]
+      },
+      "cosmopedia": {
+        "repo": "AI-ModelScope/chinese-cosmopedia",
+        "revision": "master",
+        "license": "Apache-2.0",
+        "training_approved": true,
+        "license_review_status": "passed",
+        "evidence": [
+          "/data/mini-k3/data/raw/cosmopedia/INVENTORY.json",
+          "dataset card license=apache-2.0"
+        ]
+      },
+      "finemath": {
+        "repo": "HuggingFaceTB/finemath",
+        "revision": "master",
+        "license": "ODC-By 1.0",
+        "training_approved": true,
+        "license_review_status": "passed",
+        "evidence": [
+          "/data/mini-k3/data/raw/finemath/INVENTORY.json",
+          "dataset card license=odc-by"
+        ]
+      },
+      "open-web-math": {
+        "repo": "open-web-math/open-web-math",
+        "revision": "fde8ef8de2300f5e778f56261843dab89f230815",
+        "license": "ODC-By 1.0",
+        "training_approved": true,
+        "license_review_status": "passed",
+        "evidence": [
+          "/data/mini-k3/data/raw/open-web-math/README.md",
+          "dataset README dataset_info.license=ODC-By 1.0; underlying content license retained"
+        ]
+      },
+      "dolma-body": {
+        "repo": "modelscope/dolma",
+        "revision": "master",
+        "license": "ODC-By 1.0",
+        "training_approved": true,
+        "license_review_status": "passed",
+        "evidence": [
+          "/data/mini-k3/data/raw/dolma-body/INVENTORY.json",
+          "dataset card license=odc-by"
+        ]
+      },
+      "code-python": {
+        "repo": "HuggingFaceCode/stack-v3-train",
+        "revision": "master",
+        "license": "ODC-By 1.0",
+        "training_approved": true,
+        "license_review_status": "passed",
+        "evidence": [
+          "/data/mini-k3/data/raw/code-python/INVENTORY.json",
+          "only files with explicit allowlisted license_type retained by clean_v2.py"
+        ]
+      },
+      "openassistant": {
+        "repo": "OpenAssistant/oasst1",
+        "revision": "fdf72ae0827c1cda404aff25b6603abec9e3399b",
+        "license": "Apache-2.0",
+        "training_approved": true,
+        "license_review_status": "passed",
+        "evidence": [
+          "/data/mini-k3/data/raw/openassistant/INVENTORY.json",
+          "dataset card license=apache-2.0"
+        ]
+      },
+      "openhermes": {
+        "repo": "teknium/OpenHermes-2.5",
+        "revision": "b82037821055c377bed0d495e72e46de3bc72e84",
+        "license": "Apache-2.0 (Glaive publisher declaration); MIT (MetaMathQA publisher declaration)",
+        "training_approved": true,
+        "license_review_status": "passed",
+        "evidence": [
+          "/data/mini-k3/data/reports/openhermes-reviewed-filter-20260917-v2.json",
+          "/data/mini-k3/data/reports/openhermes-reviewed-sample-20260917-v2.json",
+          "https://huggingface.co/datasets/glaiveai/glaive-code-assistant-v2",
+          "https://huggingface.co/datasets/meta-math/MetaMathQA"
+        ],
+        "approval": {
+          "kind": "explicit_user_approval",
+          "date": "2026-09-17",
+          "text": "批准这两个子集进入 SFT，接下来自动执行就可以了，我们不用实时监控着",
+          "scope": "SFT for these two filtered subsets only"
+        },
+        "file_bindings": [
+          {
+            "path": "/data/mini-k3/data/reports/openhermes-reviewed-filter-20260917-v2.json",
+            "sha256": "4070f1e0451f36028484f5ff2c806af19c4094b180a0c0d6bb02abfb2dcb71d9"
+          },
+          {
+            "path": "/data/mini-k3/data/reports/openhermes-reviewed-sample-20260917-v2.json",
+            "sha256": "dcbc72eb6411233e1779f58e26f4160a47e354be5834f988074e70ec8212b035"
+          },
+          {
+            "path": "/data/mini-k3/data/raw/openhermes/openhermes2_5.original-20260917.json",
+            "sha256": "abe573d17eade4161aac321028027dd5ba614a6d9516d51bde9299d5353e1609"
+          },
+          {
+            "path": "/data/mini-k3/data/raw/openhermes-reviewed-v2/openhermes2_5.json",
+            "sha256": "3a6a1610d8ce9a62788aa9d0b5a170bf0b265587b2f89215c3179d0959b7d25d"
+          },
+          {
+            "path": "/data/mini-k3/project/train/data/filter_openhermes_reviewed.py",
+            "sha256": "4b0d93c531529a221a88796797b8c750a62dfae466f402960eda6298771ab641"
+          },
+          {
+            "path": "/data/mini-k3/project/train/data/sample_openhermes_reviewed.py",
+            "sha256": "7a3f99baa2ae4465e12f8df0f964ace6e48bb4b42c7cb453e44b63e31ba945dd"
+          }
+        ],
+        "retained_subsources": {
+          "glaive-code-assist": 182240,
+          "metamath": 56448
+        },
+        "excluded_records": {
+          "missing_source": 496743,
+          "other_subsources": 266120
+        },
+        "quality_review_status": "basic_checks_and_limited_sampling_only",
+        "stage_report_sha256": {
+          "canonical": "18de92868fd6900ecba0c6f6c9b6989ce82710dc6f1534fa797a8e97b489dc3b",
+          "cleaned": "4f446827ed826627b0d74ce03074602f77bb91413c03ae75ecd3d2fb9b2fda97"
+        },
+        "filtered_input_sha256": "3a6a1610d8ce9a62788aa9d0b5a170bf0b265587b2f89215c3179d0959b7d25d",
+        "cleaned_documents": 238672,
+        "filter_rule": "Keep source exactly equal to glaive-code-assist or metamath; redact email-shaped strings; exclude missing and all other labels.",
+        "limitations": [
+          "Approval is limited to this candidate, not the original compilation.",
+          "Sampling does not prove all answers correct; Glaive version mapping is based on publisher labels, not upstream row matching."
+        ]
+      },
+      "openr1": {
+        "repo": "open-r1/OpenR1-Math-220k",
+        "revision": "e4e141ec9dea9f8326f4d347be56105859b2bd68",
+        "license": "Apache-2.0",
+        "training_approved": true,
+        "license_review_status": "passed",
+        "evidence": [
+          "/data/mini-k3/data/raw/openr1/INVENTORY.json",
+          "dataset card license=apache-2.0"
+        ]
+      },
+      "ultrafeedback": {
+        "repo": "argilla/ultrafeedback-binarized-preferences-cleaned",
+        "revision": "770076f077c4c5e298498fa32f804857f46d5134",
+        "license": "MIT",
+        "training_approved": true,
+        "license_review_status": "passed",
+        "evidence": [
+          "/data/mini-k3/data/raw/ultrafeedback/INVENTORY.json",
+          "dataset card license=mit"
+        ]
+      }
+    }
+  },
+  "audit_json": {
+    "status": "passed",
+    "sources": {
+      "openassistant": {
+        "kind": "sft",
+        "documents": {
+          "train": 50266,
+          "validation": 3233
+        },
+        "tokens": {
+          "train": 17380419,
+          "validation": 1160229
+        },
+        "files": 2
+      },
+      "openhermes": {
+        "kind": "sft",
+        "documents": {
+          "train": 230890,
+          "validation": 2334
+        },
+        "tokens": {
+          "train": 85158938,
+          "validation": 858649
+        },
+        "files": 2
+      },
+      "openr1": {
+        "kind": "sft",
+        "documents": {
+          "train": 89452,
+          "validation": 890
+        },
+        "tokens": {
+          "train": 494869953,
+          "validation": 4870455
+        },
+        "files": 2
+      },
+      "ultrafeedback": {
+        "kind": "preference",
+        "documents": {
+          "train": 59872,
+          "validation": 610
+        },
+        "tokens": {
+          "train": 50794978,
+          "validation": 539615
+        },
+        "files": 2
+      },
+      "code-python": {
+        "kind": "pretrain",
+        "documents": {
+          "train": 1204475,
+          "validation": 11825
+        },
+        "tokens": {
+          "train": 1288200254,
+          "validation": 14286731
+        },
+        "files": 27
+      },
+      "fineweb-edu": {
+        "kind": "pretrain",
+        "documents": {
+          "train": 4877509,
+          "validation": 49234
+        },
+        "tokens": {
+          "train": 5070590896,
+          "validation": 51059239
+        },
+        "files": 104
+      },
+      "chinese-fineweb-edu": {
+        "kind": "pretrain",
+        "documents": {
+          "train": 1735624,
+          "validation": 17148
+        },
+        "tokens": {
+          "train": 1439726521,
+          "validation": 14328895
+        },
+        "files": 30
+      },
+      "cosmopedia": {
+        "kind": "pretrain",
+        "documents": {
+          "train": 1065326,
+          "validation": 10566
+        },
+        "tokens": {
+          "train": 1689844133,
+          "validation": 16643495
+        },
+        "files": 35
+      },
+      "finemath": {
+        "kind": "pretrain",
+        "documents": {
+          "train": 3401273,
+          "validation": 34276
+        },
+        "tokens": {
+          "train": 5237079424,
+          "validation": 52446358
+        },
+        "files": 107
+      },
+      "open-web-math": {
+        "kind": "pretrain",
+        "documents": {
+          "train": 2280474,
+          "validation": 22879
+        },
+        "tokens": {
+          "train": 4480775152,
+          "validation": 45699021
+        },
+        "files": 91
+      },
+      "dolma-body": {
+        "kind": "pretrain",
+        "documents": {
+          "train": 2255350,
+          "validation": 22974
+        },
+        "tokens": {
+          "train": 9008293636,
+          "validation": 91274652
+        },
+        "files": 183
+      }
+    },
+    "pretrain_train_tokens": 28214510016,
+    "stage_chains": {
+      "openassistant": {
+        "canonical": {
+          "report_sha256": "d3e96f3a320aae885192c1588bf8267b8ef6adef22e234e735b5429d5375c338",
+          "documents": 53705
+        },
+        "cleaned": {
+          "report_sha256": "c6aba8595a82b30b658f8840c69dffa2e8ef105cced29f68de38f0623fca2855",
+          "documents": 53705
+        },
+        "deduped": {
+          "report_sha256": "9b5ffcb43fc4ff3493303666e83b22c57ce33c88665b84d3fb432c81f02861e9",
+          "documents": 53615
+        },
+        "near-deduped": {
+          "report_sha256": "8a2526abc6301924ba74c8afb7f892ae620894e3eb2a85fb45e31c4a1087f8e9",
+          "documents": 53615
+        },
+        "decontaminated": {
+          "report_sha256": "41469109005e1cefcaf202e6865b31c6fc77bf7d53507342e17a7548933e4584",
+          "documents": 53499
+        },
+        "tokenized": {
+          "report_sha256": "d624c6b50ee9770e401c49834f579205a398a08af2b14d1dc57866028ecd7cb7",
+          "documents": 53499
+        }
+      },
+      "openhermes": {
+        "canonical": {
+          "report_sha256": "18de92868fd6900ecba0c6f6c9b6989ce82710dc6f1534fa797a8e97b489dc3b",
+          "documents": 238688
+        },
+        "cleaned": {
+          "report_sha256": "4f446827ed826627b0d74ce03074602f77bb91413c03ae75ecd3d2fb9b2fda97",
+          "documents": 238672
+        },
+        "deduped": {
+          "report_sha256": "c187ffb016ec3a77ae10b6e999cba0cc0ff43f1be9f6078a7cecf4911e2aed55",
+          "documents": 238672
+        },
+        "near-deduped": {
+          "report_sha256": "9fe0c9e976bf6db7ba3d54917154e851366c4d23326d35a6faf8e0077ab9ef0a",
+          "documents": 238672
+        },
+        "decontaminated": {
+          "report_sha256": "77a740b54c6866b35181c310af166b639b7ef7bcee534e4b66ab1feb14ce66d3",
+          "documents": 233224
+        },
+        "tokenized": {
+          "report_sha256": "0398ae9fffb94cf52863e0ccc59c4ed110d3aec80733aa37fc4348a58a847098",
+          "documents": 233224
+        }
+      },
+      "openr1": {
+        "canonical": {
+          "report_sha256": "4f0fe749c5df4b04b433d8a9ea62711f29d5a6d5bc0f2f628585cd0e19530880",
+          "documents": 93733
+        },
+        "cleaned": {
+          "report_sha256": "638c850edc3bfce9070dac154c7d8e77312d48914dad76b04eb8b99c212ecd43",
+          "documents": 93733
+        },
+        "deduped": {
+          "report_sha256": "1f48907c37676a40ef1b8cfe9d9f103f211550b72cc66de9cea343d5850a5e87",
+          "documents": 93733
+        },
+        "near-deduped": {
+          "report_sha256": "7894856f353f9726ef4291e1b4da9ef6b16fd8194bd73c4b779f8be84ab7942e",
+          "documents": 93733
+        },
+        "decontaminated": {
+          "report_sha256": "b7e8a38047ad57a31d74752ddcdbab410235c0dbb1f235b8ca67ac5f9f9fab09",
+          "documents": 90342
+        },
+        "tokenized": {
+          "report_sha256": "54be03f0d316b3d9467d9f5baecb7b24a58570a3c668ae6cc3e5ad8d164282a6",
+          "documents": 90342
+        }
+      },
+      "ultrafeedback": {
+        "canonical": {
+          "report_sha256": "b42c67fad3ecfdddd7ad56d49e34594c8970d3f21b1e37f779e1d4d91890a644",
+          "documents": 60917
+        },
+        "cleaned": {
+          "report_sha256": "3b8eb60a8d43c67a6fd833c014a5d0150cbe5aaece843ffbaea7268a49f1467c",
+          "documents": 60746
+        },
+        "deduped": {
+          "report_sha256": "37a3f89f8064309c6009fd5b27244e20c3fc8b5916f6d7996bb681ff782c3415",
+          "documents": 60745
+        },
+        "near-deduped": {
+          "report_sha256": "fe50519f13dda1aca8b2f7b615d6109389e105c43f2ea69f64fccf786ea95e4c",
+          "documents": 60745
+        },
+        "decontaminated": {
+          "report_sha256": "265e156860f42bd80c743d17f3ca254c669cc3c899e10c9da48ecdce8715bc10",
+          "documents": 60482
+        },
+        "tokenized": {
+          "report_sha256": "e25ab127ff7a9f4adedb89790be87531417fd78615627e06815d2eecbad2963a",
+          "documents": 60482
+        }
+      },
+      "code-python": {
+        "canonical": {
+          "report_sha256": "c75b6685a63b5e861e84a62a581f8597de492b72ca5209fa14c48e81f32fbcbe",
+          "documents": 1438545
+        },
+        "cleaned": {
+          "report_sha256": "54d232753396cb7b4bc495f8b5a788e5145c0114d52d96cb0b74f48ecb8a5cb7",
+          "documents": 1277248
+        },
+        "deduped": {
+          "report_sha256": "b45aa39e8e9f166c0a3cf4b6eb5b44865fd494dda3ad656ea25870ad5d9f948c",
+          "documents": 1274083
+        },
+        "near-deduped": {
+          "report_sha256": "a6725cbe01d86f8f356011208676773f396351aeb6604cad9d3e1f7de19b14cb",
+          "documents": 1228755
+        },
+        "decontaminated": {
+          "report_sha256": "3e16d459d8e5395e27a97f1ae8e84a0fc9ed96f7de436d7362c46c8fedb19a59",
+          "documents": 1216300
+        },
+        "tokenized": {
+          "report_sha256": "69115ef28c1c741b8132a9e25b08da4825eedc5b91ed7efefe92a558f05e0792",
+          "documents": 1216300
+        }
+      },
+      "fineweb-edu": {
+        "canonical": {
+          "report_sha256": "bf3cb99f8f657fe36e21dacdf2074add65f49e89e237b5eef290060d83515ea3",
+          "documents": 6132799
+        },
+        "cleaned": {
+          "report_sha256": "1ee5c2d5e3bea3852360e2af7e8cf9b50c7a764d318432b6f96fd7317d70804b",
+          "documents": 6132744
+        },
+        "deduped": {
+          "report_sha256": "977fe06686aa3338073ad4fd2364de914a577af789abf0ee982b320d7c5f94ab",
+          "documents": 5167225
+        },
+        "near-deduped": {
+          "report_sha256": "5e54edafd91fcf13da33cdd52d7aeb52479fd17d6c5732657f2dee7eaa792f00",
+          "documents": 4931516
+        },
+        "decontaminated": {
+          "report_sha256": "4913ef3aa5d605de79d64701d23ded38b8847d064a9896b79949e45a5b1d2288",
+          "documents": 4926743
+        },
+        "tokenized": {
+          "report_sha256": "ea0e803cad78394a7e3427f98e11803f6661cde7bca4137569128421c1ee6041",
+          "documents": 4926743
+        }
+      },
+      "chinese-fineweb-edu": {
+        "canonical": {
+          "report_sha256": "88e49b16c8dd6629c7e59d17ccfaabd22c812772a13322bb233f02df53839820",
+          "documents": 1800000
+        },
+        "cleaned": {
+          "report_sha256": "d86fa6a6319e6fbbd455907ad5e3045ea10733f3b2add07619ad748de662f76e",
+          "documents": 1798889
+        },
+        "deduped": {
+          "report_sha256": "e4f8de23b8348014b1727fcd728fce42cec2e557fbba8d0ac9a0a3d72d858064",
+          "documents": 1798889
+        },
+        "near-deduped": {
+          "report_sha256": "406e9974653f423178a9d56ca2787af32761deef5144ec74a15898afc6c75a01",
+          "documents": 1752812
+        },
+        "decontaminated": {
+          "report_sha256": "a772bfdb2fa7b26e905ad0e56511075d35531b8caeb90ac7e33225bfae3e5ae6",
+          "documents": 1752772
+        },
+        "tokenized": {
+          "report_sha256": "d60450e7ed0d10f6923e1950ecfb5e6761b14c398a85409f2309b3258f7f7fc8",
+          "documents": 1752772
+        }
+      },
+      "cosmopedia": {
+        "canonical": {
+          "report_sha256": "4adce848193f40613f60cb5575c35ff1e20a8a902ea60d32fe53de5d42c2c0d4",
+          "documents": 1077909
+        },
+        "cleaned": {
+          "report_sha256": "6a2ed3cfd62fc1f162f027471a5d5da5c851a0e58750e87e826f7a4dbe513eba",
+          "documents": 1077863
+        },
+        "deduped": {
+          "report_sha256": "f6910861a573ca27ab7781de4d478ab86c8489f57038b569a540333dfc2060ef",
+          "documents": 1077863
+        },
+        "near-deduped": {
+          "report_sha256": "10c905343c4dab94fae035666d1be2b946ebb79a21722072ffade46912bfeac2",
+          "documents": 1077863
+        },
+        "decontaminated": {
+          "report_sha256": "134caeb186c8b3a25c53cfc04b910cd19fbc7e5f5958b7bb9fcddce956909f90",
+          "documents": 1075892
+        },
+        "tokenized": {
+          "report_sha256": "94c7f11db9e15dbba040679918eefb20b1afbd03db375ad84cecb3eebbfb78fb",
+          "documents": 1075892
+        }
+      },
+      "finemath": {
+        "canonical": {
+          "report_sha256": "79b86c431e7ca310fa27744278581ddf2ab4776ac764b0679f6eeb2156e799fb",
+          "documents": 3511872
+        },
+        "cleaned": {
+          "report_sha256": "62994c2b4b70ac0ce9dc5ef58e231fad31719be1df1e12f6ff17cb63a347a171",
+          "documents": 3510554
+        },
+        "deduped": {
+          "report_sha256": "e7678d232aff4fdda92bcaca603de2058f75d307053f3a735191e081439e110e",
+          "documents": 3510546
+        },
+        "near-deduped": {
+          "report_sha256": "31e5314ed5ffa8cb7b09e3fd35e21f17dd34269f9af746a17a4d67108855805a",
+          "documents": 3473517
+        },
+        "decontaminated": {
+          "report_sha256": "f0dd0647ecf2148e5bfd435213226e67d486e6b328fb7b479d0fa35c4c800a01",
+          "documents": 3435549
+        },
+        "tokenized": {
+          "report_sha256": "5b89931296e4300d610517e5727afd9f03d24ace71c40a9d18a2603e531876a6",
+          "documents": 3435549
+        }
+      },
+      "open-web-math": {
+        "canonical": {
+          "report_sha256": "f50b0da7577f23b6028956aab261b93faaf776d924d380bd0201b8d729bdcf6a",
+          "documents": 2492865
+        },
+        "cleaned": {
+          "report_sha256": "e86004cd93ad028b4a6d6ce0bdcb6d177f9ec9a31f80d159f0e72d3c6c064388",
+          "documents": 2490627
+        },
+        "deduped": {
+          "report_sha256": "8106d49cf79f2469c5263ffc4792cc366a7ebc351c60e9df384353362ad041e6",
+          "documents": 2406139
+        },
+        "near-deduped": {
+          "report_sha256": "a393eb83899615b90fd97bbca898f1dfd74433c567821e270450d046ba3c76fc",
+          "documents": 2320361
+        },
+        "decontaminated": {
+          "report_sha256": "4ff5e370326ad104441eeea6a6e19fe90c2b73a3b8b7d581b227323ce6d0fd86",
+          "documents": 2303353
+        },
+        "tokenized": {
+          "report_sha256": "95fb3df8b418f7ab8289f56d9ec34a2d55c2e1f2e493c75d2ae79e710f10ecd9",
+          "documents": 2303353
+        }
+      },
+      "dolma-body": {
+        "canonical": {
+          "report_sha256": "6b15b7add2450df0b67ffc6a89a6c4fab73d799093c4550714cbbd2480f11a43",
+          "documents": 2756911
+        },
+        "cleaned": {
+          "report_sha256": "3dd6968da3d9341bbec3b0319fb5e8b1fe5d366aedd53a26f0ec8261274c2f62",
+          "documents": 2754175
+        },
+        "deduped": {
+          "report_sha256": "630697f5f9bf7d790a50d06cf8a6b68c92e0bc531e20c95eb303214b56f4f5fc",
+          "documents": 2326234
+        },
+        "near-deduped": {
+          "report_sha256": "e91b6ecc14a74946a305d5f2695a64cd955b0b6599babf1643ed9857bff9b36c",
+          "documents": 2304360
+        },
+        "decontaminated": {
+          "report_sha256": "d9e80b1df2d315d78ce34b04d7cc1622143f2ebff2ed9882ffb1e84012976054",
+          "documents": 2278324
+        },
+        "tokenized": {
+          "report_sha256": "76da5768f941da141cd3f4762323d6ccb9ab4960d86751b488096be3731f79f6",
+          "documents": 2278324
+        }
+      }
+    },
+    "stage_audit_script_sha256": "d40e4c16c879c7fbbf316eb853cf81d4fdf489d80fbc13deddb1c567aef9560c",
+    "benchmark_index_sha256": "8e1b0426827e05b0c2867098b59d4fba366057b40d74460e328e588ebaf15168",
+    "source_review_sha256": "2e1c17380936fd11a9d9871c1b912dcffefd51e71af9524be822664d5e98979f",
+    "manifest_sha256": {
+      "pretrain_stable.json": "d2cce19c492c5204bfd369578581ecf5a60f772087da45f002d516f8a2e1b7ea",
+      "pretrain_decay.json": "6370b529bac133a080a959e92e526522256be9a0b0ba02c58691f026adaf9020",
+      "validation.json": "541136c5a7f06cd6606513cecddc2bf20af8ace6cca5cb5ad92df503ded029c7",
+      "alignment.json": "8b736940160ecfca2e98189b75da83da3bc0d094ba9e5b200ce135f2f074b1db"
+    },
+    "train_validation_overlap": 0,
+    "tokenizer_fingerprint": "1732cd666e532d83bf2e6ff13888950eb517b6d2c8c2ffc542804907dd9026e8",
+    "script_sha256": "8a4892e4803737c39e6f38bd69b2db035d0d85b644ccb4820f52a78170dd5696",
+    "scope": "All listed token files and document/group indexes scanned; model smoke separate",
+    "warnings": [
+      "Available per-source tokens must be compared with the 10B training mixture before a long run"
+    ]
+  },
+  "alignment_json": {
+    "metadata": {
+      "schema_version": 2,
+      "tokenizer_fingerprint": "1732cd666e532d83bf2e6ff13888950eb517b6d2c8c2ffc542804907dd9026e8",
+      "vocab_size": 163840,
+      "dtype": "<u4",
+      "status": "audited"
+    },
+    "sources": {
+      "openassistant": {
+        "status": "complete",
+        "source": "openassistant",
+        "kind": "sft",
+        "counts": {
+          "documents": 53499,
+          "train_documents": 50266,
+          "train_tokens": 17380419,
+          "supervised_tokens": 15193785,
+          "validation_documents": 3233,
+          "validation_tokens": 1160229
+        },
+        "files": [
+          {
+            "path": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/openassistant/train.jsonl",
+            "split": "train",
+            "bytes": 222584094,
+            "sha256": "69c2f826bbb2c1bb5ff91412328415cee0958f7515ef5eac482656bd4128b0b1"
+          },
+          {
+            "path": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/openassistant/validation.jsonl",
+            "split": "validation",
+            "bytes": 14844915,
+            "sha256": "450331a717d19792a18f9f9eaeccd8ee55934350c363a966ac3e4e5d6f66fdc4"
+          }
+        ],
+        "tokenizer_fingerprint": "1732cd666e532d83bf2e6ff13888950eb517b6d2c8c2ffc542804907dd9026e8",
+        "tokenizer_assets": {
+          "tiktoken.model": "b6c497a7469b33ced9c38afb1ad6e47f03f5e5dc05f15930799210ec050c5103",
+          "tokenizer_config.json": "5d0803c94db9cd78763499e0956c95fd5a225c14a727e5a6cf5db3f96f010a6e",
+          "tokenization_kimi.py": "f28ea66e2d862a2a5814970b2ce40c2f7d8296ff09aed90a7e7def689b906944"
+        },
+        "vocab_size": 163840,
+        "dtype": "jsonl",
+        "upstream_sha256": "41469109005e1cefcaf202e6865b31c6fc77bf7d53507342e17a7548933e4584",
+        "script_sha256": "f610649a6b17f43e7a2e8c3c7f1dc31d1dea8c03c1647cba6f1d1b0b2bf31b40",
+        "document_index": {
+          "path": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/openassistant/documents.jsonl",
+          "sha256": "c3e55500358a1017175c775b854ba9c430e24b8f8647fb9a6e52b802004084a8"
+        }
+      },
+      "openhermes": {
+        "status": "complete",
+        "source": "openhermes",
+        "kind": "sft",
+        "counts": {
+          "documents": 233224,
+          "train_documents": 230890,
+          "train_tokens": 85158938,
+          "supervised_tokens": 62385497,
+          "validation_documents": 2334,
+          "validation_tokens": 858649
+        },
+        "files": [
+          {
+            "path": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/openhermes/train.jsonl",
+            "split": "train",
+            "bytes": 1038181359,
+            "sha256": "87b648badf37c2814cade5ff4992297aad209519403b38bedf50f9b7a62d41da"
+          },
+          {
+            "path": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/openhermes/validation.jsonl",
+            "split": "validation",
+            "bytes": 10486536,
+            "sha256": "9e57c8339753594f39d21c35db6ebc3257d1af161408a8314b48da198c74c237"
+          }
+        ],
+        "tokenizer_fingerprint": "1732cd666e532d83bf2e6ff13888950eb517b6d2c8c2ffc542804907dd9026e8",
+        "tokenizer_assets": {
+          "tiktoken.model": "b6c497a7469b33ced9c38afb1ad6e47f03f5e5dc05f15930799210ec050c5103",
+          "tokenizer_config.json": "5d0803c94db9cd78763499e0956c95fd5a225c14a727e5a6cf5db3f96f010a6e",
+          "tokenization_kimi.py": "f28ea66e2d862a2a5814970b2ce40c2f7d8296ff09aed90a7e7def689b906944"
+        },
+        "vocab_size": 163840,
+        "dtype": "jsonl",
+        "upstream_sha256": "77a740b54c6866b35181c310af166b639b7ef7bcee534e4b66ab1feb14ce66d3",
+        "script_sha256": "f610649a6b17f43e7a2e8c3c7f1dc31d1dea8c03c1647cba6f1d1b0b2bf31b40",
+        "document_index": {
+          "path": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/openhermes/documents.jsonl",
+          "sha256": "dcd8f5d81aec525ac5f9cd6ca77401f02f5bf1e21fb0f50319d6cb50dfbbf0ed"
+        }
+      },
+      "openr1": {
+        "status": "complete",
+        "source": "openr1",
+        "kind": "sft",
+        "counts": {
+          "documents": 90342,
+          "train_documents": 89452,
+          "train_tokens": 494869953,
+          "supervised_tokens": 490964766,
+          "validation_documents": 890,
+          "validation_tokens": 4870455
+        },
+        "files": [
+          {
+            "path": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/openr1/train.jsonl",
+            "split": "train",
+            "bytes": 5270834359,
+            "sha256": "309b2970f345564cd81a8c9577e88bec47454ce62d19b7e24e91306192a2b52a"
+          },
+          {
+            "path": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/openr1/validation.jsonl",
+            "split": "validation",
+            "bytes": 51965665,
+            "sha256": "7e6dedd82f31c052ad27dfd0441a06f66d0c69acccab2a7647e53a9071ae277f"
+          }
+        ],
+        "tokenizer_fingerprint": "1732cd666e532d83bf2e6ff13888950eb517b6d2c8c2ffc542804907dd9026e8",
+        "tokenizer_assets": {
+          "tiktoken.model": "b6c497a7469b33ced9c38afb1ad6e47f03f5e5dc05f15930799210ec050c5103",
+          "tokenizer_config.json": "5d0803c94db9cd78763499e0956c95fd5a225c14a727e5a6cf5db3f96f010a6e",
+          "tokenization_kimi.py": "f28ea66e2d862a2a5814970b2ce40c2f7d8296ff09aed90a7e7def689b906944"
+        },
+        "vocab_size": 163840,
+        "dtype": "jsonl",
+        "upstream_sha256": "b7e8a38047ad57a31d74752ddcdbab410235c0dbb1f235b8ca67ac5f9f9fab09",
+        "script_sha256": "f610649a6b17f43e7a2e8c3c7f1dc31d1dea8c03c1647cba6f1d1b0b2bf31b40",
+        "document_index": {
+          "path": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/openr1/documents.jsonl",
+          "sha256": "94fbfebbdfd45b6640453dc83f1f6ef8682d3301d3fa4635b14654a7bb9acae1"
+        }
+      },
+      "ultrafeedback": {
+        "status": "complete",
+        "source": "ultrafeedback",
+        "kind": "preference",
+        "counts": {
+          "documents": 60482,
+          "train_documents": 59872,
+          "train_tokens": 50794978,
+          "validation_documents": 610,
+          "validation_tokens": 539615
+        },
+        "files": [
+          {
+            "path": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/ultrafeedback/train.jsonl",
+            "split": "train",
+            "bytes": 368354899,
+            "sha256": "a9154aa5455d6fbb3c5360ed0b31c7d4b95f3e7fb9d229e7ae57e2186d0e8ac6"
+          },
+          {
+            "path": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/ultrafeedback/validation.jsonl",
+            "split": "validation",
+            "bytes": 3895056,
+            "sha256": "39795f48793a0b1aaddba428dd6ad13f542d45c7aff9d491a526f786a05a4ff8"
+          }
+        ],
+        "tokenizer_fingerprint": "1732cd666e532d83bf2e6ff13888950eb517b6d2c8c2ffc542804907dd9026e8",
+        "tokenizer_assets": {
+          "tiktoken.model": "b6c497a7469b33ced9c38afb1ad6e47f03f5e5dc05f15930799210ec050c5103",
+          "tokenizer_config.json": "5d0803c94db9cd78763499e0956c95fd5a225c14a727e5a6cf5db3f96f010a6e",
+          "tokenization_kimi.py": "f28ea66e2d862a2a5814970b2ce40c2f7d8296ff09aed90a7e7def689b906944"
+        },
+        "vocab_size": 163840,
+        "dtype": "jsonl",
+        "upstream_sha256": "265e156860f42bd80c743d17f3ca254c669cc3c899e10c9da48ecdce8715bc10",
+        "script_sha256": "f610649a6b17f43e7a2e8c3c7f1dc31d1dea8c03c1647cba6f1d1b0b2bf31b40",
+        "document_index": {
+          "path": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/ultrafeedback/documents.jsonl",
+          "sha256": "1cef5d51edf93ffb923cc44633ffeebfe65d550fd6bbcbf0dfea1d76add5143b"
+        }
+      }
+    }
+  },
+  "coverage_json": {
+    "status": "sufficient_fixed_mix",
+    "scope": "Training token availability versus the documented stable/decay mixture; no download or training performed",
+    "root": "/data/mini-k3/data/prepared-v2-supplement-v2",
+    "total_target_tokens": 10078132224,
+    "stable_fraction": 0.85,
+    "decay_fraction": 0.15,
+    "required_tokens": {
+      "fineweb-edu": 4308401525,
+      "chinese-fineweb-edu": 1436133841,
+      "dolma-body": 1007813222,
+      "finemath": 609726999,
+      "open-web-math": 549258206,
+      "code-python": 1234571197,
+      "cosmopedia": 932227230
+    },
+    "available_train_tokens": {
+      "fineweb-edu": 5070590896,
+      "chinese-fineweb-edu": 1439726521,
+      "dolma-body": 9008293636,
+      "finemath": 5237079424,
+      "open-web-math": 4480775152,
+      "code-python": 1288200254,
+      "cosmopedia": 1689844133
+    },
+    "deficits": {},
+    "recommended_supplement_tokens_with_buffer": {},
+    "max_tokens_without_reuse_at_fixed_mix": 10103344007,
+    "evidence": {
+      "fineweb-edu": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/fineweb-edu/COMPLETE.json",
+      "chinese-fineweb-edu": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/chinese-fineweb-edu/COMPLETE.json",
+      "dolma-body": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/dolma-body/COMPLETE.json",
+      "finemath": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/finemath/COMPLETE.json",
+      "open-web-math": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/open-web-math/COMPLETE.json",
+      "code-python": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/code-python/COMPLETE.json",
+      "cosmopedia": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/cosmopedia/COMPLETE.json"
+    },
+    "completion_scope": "final_manifest",
+    "warnings": [
+      "A total-token surplus cannot substitute for a missing source while the mixture is fixed.",
+      "This report does not authorize downloads or a change to the training mixture."
+    ]
+  },
+  "smoke_json": {
+    "status": "passed",
+    "sequence_length": 64,
+    "started_at": "2026-10-12T16:37:55+0800",
+    "model_code_sha256": "3e291ca2d6dad2efd2f36466697ced9fb1ea74e65ab8d1af8a4436b256b80c89",
+    "scope": "full model, real data from all sources, every optimizer step accumulates one batch per source; single GPU functional check",
+    "manifest_sha256": "d2cce19c492c5204bfd369578581ecf5a60f772087da45f002d516f8a2e1b7ea",
+    "audit_sha256": "9b99af75062aa0645a8de0fdf9d1a5f06d325ed7118ff1638341071c1d7f2632",
+    "sampled_shards": {
+      "fineweb-edu": {
+        "path": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/fineweb-edu/train/shard-00000.bin",
+        "sha256": "bd83c4da908c337ce631318083241247ebeca0fc94d81fbdb0c4cc35facb1ae2"
+      },
+      "chinese-fineweb-edu": {
+        "path": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/chinese-fineweb-edu/train/shard-00000.bin",
+        "sha256": "5dc72d69888f32aa3fefe8e030f5e1b2ad8be0cb3f309ea0bec30d3652f0df3e"
+      },
+      "dolma-body": {
+        "path": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/dolma-body/train/shard-00000.bin",
+        "sha256": "384fd4d73f76dcd27d90e3d2934755beff812063d39880ca0dcb1943f135fad2"
+      },
+      "finemath": {
+        "path": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/finemath/train/shard-00000.bin",
+        "sha256": "fa2e8ea4615904b96074776270695040dd3fb0cb79cbb9ff68272ee3aa4a9a00"
+      },
+      "open-web-math": {
+        "path": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/open-web-math/train/shard-00000.bin",
+        "sha256": "20fe1bf48d444855db19d9e05a17a4c12cf1db7763773521561e97f317126f2f"
+      },
+      "code-python": {
+        "path": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/code-python/train/shard-00000.bin",
+        "sha256": "e056759a5a8892bd65b274d358e9ba595fc0be7ace44cec572b893cca710fa7d"
+      },
+      "cosmopedia": {
+        "path": "/data/mini-k3/data/prepared-v2-supplement-v2/tokenized/cosmopedia/train/shard-00000.bin",
+        "sha256": "81569919b6816c61252993b3f9ec52d9f312aea0dd78d60bdab13c40f4bf6954"
+      }
+    },
+    "source_losses": {
+      "fineweb-edu": 12.092793464660645,
+      "chinese-fineweb-edu": 12.06017780303955,
+      "dolma-body": 12.077669143676758,
+      "finemath": 12.060989379882812,
+      "open-web-math": 12.072924613952637,
+      "code-python": 12.116130828857422,
+      "cosmopedia": 12.037178993225098
+    },
+    "source_mtp_losses": {
+      "fineweb-edu": 12.015645027160645,
+      "chinese-fineweb-edu": 12.045238494873047,
+      "dolma-body": 11.99819278717041,
+      "finemath": 12.054725646972656,
+      "open-web-math": 12.009550094604492,
+      "code-python": 12.012451171875,
+      "cosmopedia": 12.113518714904785
+    },
+    "steps": [
+      {
+        "loss": 15.684665952410016,
+        "lm_loss": 12.073980603899274,
+        "mtp_loss": 12.035617419651576,
+        "sources": [
+          "fineweb-edu",
+          "chinese-fineweb-edu",
+          "dolma-body",
+          "finemath",
+          "open-web-math",
+          "code-python",
+          "cosmopedia"
+        ],
+        "grad_norm": 12.597577095031738,
+        "router": {
+          "dead_frac": 0.0,
+          "imbalance": 2.5714285373687744
+        }
+      },
+      {
+        "loss": 15.69353485107422,
+        "lm_loss": 12.084186417715888,
+        "mtp_loss": 12.031160763331822,
+        "sources": [
+          "fineweb-edu",
+          "chinese-fineweb-edu",
+          "dolma-body",
+          "finemath",
+          "open-web-math",
+          "code-python",
+          "cosmopedia"
+        ],
+        "grad_norm": 14.7842435836792,
+        "router": {
+          "dead_frac": 0.0006510416666666666,
+          "imbalance": 2.5714285373687744
+        }
+      }
+    ],
+    "parameters": {
+      "total": 1150739900,
+      "active": 159400252,
+      "embed": 83886080,
+      "non_embed_active": 75514172,
+      "routed_expert_params": 981467136,
+      "engram_table": 15531648,
+      "vision": 17345536
+    },
+    "gpu": "Tesla V100-SXM2-32GB",
+    "peak_memory_bytes": 15123975680,
+    "peak_memory_reserved_bytes": 15808331776,
+    "finished_at": "2026-10-12T16:38:51+0800"
+  },
+  "codesearchnet_download": {
+    "status": "complete",
+    "source": "Nan-Do/code-search-net-python",
+    "revision": "39db91866dd0f251f3b0c7f42c0f85634101df6e",
+    "dataset_license": "apache-2.0",
+    "files": [
+      {
+        "path": "/data/mini-k3/data/raw/codesearchnet/train-00000-of-00004-ee77a7de79eb2ab2.parquet",
+        "source_path": "data/train-00000-of-00004-ee77a7de79eb2ab2.parquet",
+        "bytes": 155020582,
+        "sha256": "089a9cde49cd4e5322d2bddef77ac448595cb399e6dea07c8f6feb65044f9376"
+      },
+      {
+        "path": "/data/mini-k3/data/raw/codesearchnet/train-00001-of-00004-648b3bede2edf6e6.parquet",
+        "source_path": "data/train-00001-of-00004-648b3bede2edf6e6.parquet",
+        "bytes": 139397785,
+        "sha256": "af7e83c212188ebbb2d6f2161bef18785b0c0523a6f8e2e1fd0aca47d4e1a543"
+      },
+      {
+        "path": "/data/mini-k3/data/raw/codesearchnet/train-00002-of-00004-1dfd72b171e6b205.parquet",
+        "source_path": "data/train-00002-of-00004-1dfd72b171e6b205.parquet",
+        "bytes": 153285142,
+        "sha256": "04aa21e20988e1c5eaed0b04a109febc4074d495774b061c06ac3304d9d8cee5"
+      },
+      {
+        "path": "/data/mini-k3/data/raw/codesearchnet/train-00003-of-00004-184ab6d0e3c690b1.parquet",
+        "source_path": "data/train-00003-of-00004-184ab6d0e3c690b1.parquet",
+        "bytes": 151134399,
+        "sha256": "9d30d2d1709ecce0ce9550bfeace098c4941d81fc08548ce057f27faae9315f6"
+      }
+    ],
+    "downloaded_at": "2026-09-22T09:59:50.643750+00:00"
+  },
+  "raw_inventories": {
+    "cci-base": {
+      "repo": "BAAI/CCI4.0-M2-Base-v1",
+      "revision": "master",
+      "license": "Apache License 2.0",
+      "file_count": 10864,
+      "total_bytes": 5721724343185
+    },
+    "cci-cot": {
+      "repo": "BAAI/CCI4.0-M2-CoT-v1",
+      "revision": "master",
+      "license": "Apache License 2.0",
+      "file_count": 1347,
+      "total_bytes": 2566687413017
+    },
+    "cci-extra": {
+      "repo": "BAAI/CCI4.0-M2-Extra-v1",
+      "revision": "master",
+      "license": "Apache License 2.0",
+      "file_count": 1285,
+      "total_bytes": 1970989536729
+    },
+    "code-python": {
+      "repo": "HuggingFaceCode/stack-v3-train",
+      "revision": "master",
+      "license": "[odc-by]",
+      "file_count": 16508,
+      "total_bytes": 9412155363726
+    },
+    "cosmopedia": {
+      "repo": "AI-ModelScope/chinese-cosmopedia",
+      "revision": "master",
+      "license": "apache-2.0",
+      "file_count": 65,
+      "total_bytes": 69901654764
+    },
+    "culturax": {
+      "repo": "opencsg/chinese-fineweb-edu",
+      "revision": "master",
+      "license": "apache-2.0",
+      "file_count": 310,
+      "total_bytes": 311443540482
+    },
+    "culturax-original": {
+      "repo": "uonlp/CulturaX",
+      "revision": "6a8734bc69fefcbb7735f4f9250f43e4cd7a442e",
+      "license": null,
+      "file_count": 9059,
+      "total_bytes": 17467188201970
+    },
+    "dolma-body": {
+      "repo": "modelscope/dolma",
+      "revision": "master",
+      "license": "odc-by",
+      "file_count": 2425,
+      "total_bytes": 4487067430415
+    },
+    "finemath": {
+      "repo": "HuggingFaceTB/finemath",
+      "revision": "master",
+      "license": "odc-by",
+      "file_count": 293,
+      "total_bytes": 149447642459
+    },
+    "fineweb-edu": {
+      "repo": "HuggingFaceFW/fineweb-edu",
+      "revision": "master",
+      "license": "odc-by",
+      "file_count": 3038,
+      "total_bytes": 5835742541176
+    },
+    "mathr": {
+      "repo": "modelscope/MathR",
+      "revision": "master",
+      "license": "Apache License 2.0",
+      "file_count": 7,
+      "total_bytes": 122234044
+    },
+    "numinamath": {
+      "repo": "AI-MO/NuminaMath-CoT",
+      "revision": "master",
+      "license": "Apache License 2.0",
+      "file_count": 9,
+      "total_bytes": 1234356910
+    },
+    "open-web-math": {
+      "repo": "open-web-math/open-web-math",
+      "revision": "fde8ef8de2300f5e778f56261843dab89f230815",
+      "license": null,
+      "file_count": 121,
+      "total_bytes": 27432202217
+    },
+    "openassistant": {
+      "repo": "OpenAssistant/oasst1",
+      "revision": "fdf72ae0827c1cda404aff25b6603abec9e3399b",
+      "license": "apache-2.0",
+      "file_count": 11,
+      "total_bytes": 231507594
+    },
+    "openhermes": {
+      "repo": "teknium/OpenHermes-2.5",
+      "revision": "b82037821055c377bed0d495e72e46de3bc72e84",
+      "license": null,
+      "file_count": 3,
+      "total_bytes": 1936283760
+    },
+    "openr1": {
+      "repo": "open-r1/OpenR1-Math-220k",
+      "revision": "e4e141ec9dea9f8326f4d347be56105859b2bd68",
+      "license": "apache-2.0",
+      "file_count": 63,
+      "total_bytes": 12649350862
+    },
+    "skypile": {
+      "repo": "AI-ModelScope/SkyPile-150B",
+      "revision": "master",
+      "license": "Apache License 2.0",
+      "file_count": 35,
+      "total_bytes": 105230737743
+    },
+    "starcoderdata-original": {
+      "repo": "bigcode/starcoderdata",
+      "revision": "9fc30b578cedaec69e47302df72cf00feed7c8c4",
+      "license": [
+        "other"
+      ],
+      "file_count": 865,
+      "total_bytes": 310802038700
+    },
+    "ultrafeedback": {
+      "repo": "argilla/ultrafeedback-binarized-preferences-cleaned",
+      "revision": "770076f077c4c5e298498fa32f804857f46d5134",
+      "license": "mit",
+      "file_count": 4,
+      "total_bytes": 143598681
+    }
+  }
+}

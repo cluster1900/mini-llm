@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-16",
+  "stage": "DPO v2 (3-GPU 810W, Length-Normalized + SFT Template Aligned + Bilingual On-Policy Negatives)",
+  "checkpoint": "/data/mini-k3/checkpoints/alignment-dpo-v2/best",
+  "base_checkpoint": "/data/mini-k3/checkpoints/alignment-sft-v2/best",
+  "dataset_manifest": "/data/mini-k3/data/dpo-v2/MANIFEST.json",
+  "dataset_manifest_sha256": "b717c2d9c59e99057de84fe11362d424f3c8d31e9b52bc9ff08fa6edbbfb6369",
+  "model_code_sha256": "3e291ca2d6dad2efd2f36466697ced9fb1ea74e65ab8d1af8a4436b256b80c89",
+  "training": {
+    "duration_hours": 7.35,
+    "updates": 934,
+    "pairs_seen": 44832,
+    "tokens_seen": 39484462,
+    "skips": 0,
+    "peak_vram_gib": {"allocated": 24.54, "reserved": 25.84},
+    "hyperparams": {
+      "dpo_length_norm": true,
+      "dpo_beta": 2.0,
+      "sft_loss_weight": 0.10,
+      "peak_lr": 3e-6,
+      "min_lr_frac": 0.10,
+      "warmup_frac": 0.10,
+      "grad_accum_steps": 16,
+      "world_size": 3,
+      "no_balancer": true
+    },
+    "validation_progression": {
+      "init": {"val_dpo_loss": 0.6931, "val_reward_acc": 0.507, "val_reward_margin": 0.0002, "val_chosen_nll": 2.3513, "val_kl": 0.0004},
+      "final_best_update_934": {"val_dpo_loss": 0.6542, "val_reward_acc": 0.693, "val_reward_margin": 0.1344, "val_chosen_nll": 2.3423, "val_kl": 0.2329},
+      "consecutive_new_best": "10/10"
+    },
+    "telemetry_2s": {
+      "samples": 13007,
+      "gpu3_train_watts": {"mean": 359.4, "p95": 505.8, "peak": 881.0},
+      "box_4gpu_watts": {"mean": 400.9, "p95": 547.2, "peak": 922.1},
+      "max_temp_c": [64, 59, 57, 36],
+      "uncorrected_ecc": [0, 0, 0, 0]
+    }
+  },
+  "rule8_long_context": {
+    "test_cache_equivalence": "3/3 passed",
+    "full_1_15b_multiturn_cache_parity": {"steps": 10, "exact": true},
+    "niah_5depths_seed42": {
+      "2048": {"correct": 50, "total": 50, "acc": 1.0},
+      "4096": {"correct": 50, "total": 50, "acc": 1.0},
+      "8192": {"correct": 48, "total": 50, "acc": 0.96},
+      "overall": {"correct": 148, "total": 150, "acc": 0.9867}
+    }
+  },
+  "benchmarks_seed42": {
+    "piqa_400": {"raw": 0.6325, "norm": 0.6750},
+    "arc_easy_400": {"raw": 0.5325, "norm": 0.5425},
+    "winogrande_400": {"raw": 0.5300, "norm": 0.5300},
+    "hellaswag_400": {"raw": 0.3175, "norm": 0.3550},
+    "four_bench_norm_mean": 0.525625,
+    "mmlu_500_raw": 0.2380,
+    "mmlu_500_chat": 0.2220,
+    "pretrain_val_ppl": {
+      "2048": {"val_lm": 2.8332, "ppl": 17.00, "val_mtp": 3.5130},
+      "4096": {"val_lm": 2.7948, "ppl": 16.36, "val_mtp": 3.4631},
+      "8192": {"val_lm": 2.7657, "ppl": 15.89, "val_mtp": 3.4526}
+    }
+  },
+  "multiturn_8scenarios_eos_stop_rate": {
+    "greedy_temp0_rep1": {"eos": 17, "total": 19, "rate": 0.8947, "vs_sft_v2_pp": 31.58, "vs_dpo_v1_pp": 84.21},
+    "default_temp06_rep1": {"eos": 14, "total": 19, "rate": 0.7368, "vs_sft_v2_pp": 21.05, "vs_dpo_v1_pp": 26.32},
+    "rep_penalty_temp06_rep112": {"eos": 18, "total": 19, "rate": 0.9474, "vs_sft_v2_pp": 5.26, "vs_dpo_v1_pp": 68.42}
+  }
+}

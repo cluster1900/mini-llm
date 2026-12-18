@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-12",
+  "run_name": "long-context-8192-3gpu",
+  "hardware": "3x Tesla V100-SXM2-32GB (GPU 0/1/2 at 255W, GPU 3 Prohibited/150W, total <= 810W nominal)",
+  "driver_version": "580.196.07",
+  "init_checkpoint": "/data/mini-k3/checkpoints/step_038146",
+  "checkpoint_dir": "/data/mini-k3/checkpoints/long-context-8192-3gpu",
+  "recommended_checkpoint": "/data/mini-k3/checkpoints/long-context-8192-3gpu/best",
+  "recommended_step": 150,
+  "training": {
+    "start_cst": "2026-12-11 11:01:05",
+    "end_cst": "2026-12-11 22:38:00",
+    "steps": 300,
+    "tokens_total": 154828800,
+    "sequence_length": 8192,
+    "gradient_accumulation_steps": 21,
+    "peak_lr": 1.5e-5,
+    "warmup_steps": 60,
+    "decay_start_step": 180,
+    "start_in_decay_mix": true,
+    "dead_experts_pct": 0.0,
+    "fp16_skips": 0,
+    "peak_alloc_gib": 24.00,
+    "peak_reserved_gib": 27.82,
+    "throughput_tok_per_s": 3714,
+    "blackbox_samples": 20141,
+    "power_3gpu_mean_w": 431.9,
+    "power_3gpu_p95_w": 587.1,
+    "power_3gpu_max_w": 788.9,
+    "power_4gpu_incl_idle_mean_w": 473.5,
+    "power_4gpu_incl_idle_p95_w": 628.8,
+    "power_4gpu_incl_idle_max_w": 830.5,
+    "power_4gpu_over_810w_samples": 6,
+    "max_gpu_temps_c": [65.0, 62.0, 58.0, 37.0],
+    "max_host_ipmi_w": 182.0,
+    "volatile_ecc_errors": [0, 0, 0, 0],
+    "val_curve_24seq": {
+      "0": {"lm": 2.3780, "mtp": 2.9743},
+      "50": {"lm": 2.3548, "mtp": 2.8438},
+      "100": {"lm": 2.3387, "mtp": 2.7845},
+      "150": {"lm": 2.3375, "mtp": 2.7998},
+      "200": {"lm": 2.3434, "mtp": 2.8372},
+      "250": {"lm": 2.3492, "mtp": 2.8698},
+      "299": {"lm": 2.3530, "mtp": 2.8869}
+    }
+  },
+  "rule8_checks": {
+    "cache_equivalence_cuda": {
+      "passed": true,
+      "max_abs_diff": 4.47e-7,
+      "greedy_decode_exact_match": true
+    },
+    "memory_benchmark": {
+      "theoretical_cache_mb": {"2048": 3.08, "4096": 3.58, "8192": 4.58},
+      "live_fp16_vram_step299": {
+        "2048": {"peak_alloc_gib": 5.00, "peak_reserved_gib": 5.36, "cache_delta_mib": 13.14},
+        "4096": {"peak_alloc_gib": 5.63, "peak_reserved_gib": 5.70, "cache_delta_mib": 1.84},
+        "8192": {"peak_alloc_gib": 5.87, "peak_reserved_gib": 5.96, "cache_delta_mib": 3.38}
+      }
+    },
+    "niah_5depths_x_10samples_seed1234": {
+      "base_2048_step38146": {"2048": "50/50 (100.0%)", "4096": "50/50 (100.0%)", "8192": "18/50 (36.0%)"},
+      "lc8k_step000150_best": {
+        "2048": "50/50 (100.0%)",
+        "4096": "50/50 (100.0%)",
+        "8192": "49/50 (98.0%)",
+        "8192_by_depth": {"0.1": "10/10", "0.25": "10/10", "0.5": "10/10", "0.75": "9/10", "0.9": "10/10"},
+        "total": "149/150 (99.3%)"
+      },
+      "lc8k_step000299_final": {
+        "2048": "50/50 (100.0%)",
+        "4096": "50/50 (100.0%)",
+        "8192": "49/50 (98.0%)",
+        "8192_by_depth": {"0.1": "10/10", "0.25": "10/10", "0.5": "10/10", "0.75": "9/10", "0.9": "10/10"},
+        "total": "149/150 (99.3%)",
+        "16384_untrained_probe": "8/15 (53.3%)"
+      }
+    }
+  },
+  "head_to_head_validation_32b": {
+    "base_2048_step38146": {
+      "2048": {"val_lm": 2.6878, "ppl": 14.70, "val_mtp": 3.1743},
+      "4096": {"val_lm": 2.6450, "ppl": 14.08, "val_mtp": 3.1328},
+      "8192": {"val_lm": 2.6397, "ppl": 14.01, "val_mtp": 3.2701, "pos_ppl": [16.11, 12.37, 13.87, 13.93]}
+    },
+    "lc8k_step000150_best": {
+      "2048": {"val_lm": 2.6654, "ppl": 14.37, "val_mtp": 3.1576},
+      "4096": {"val_lm": 2.6224, "ppl": 13.77, "val_mtp": 3.1047},
+      "8192": {"val_lm": 2.5816, "ppl": 13.22, "val_mtp": 3.0670, "pos_ppl": [15.85, 12.09, 13.06, 12.20]}
+    },
+    "lc8k_step000299_final": {
+      "2048": {"val_lm": 2.6756, "ppl": 14.52, "val_mtp": 3.2445},
+      "4096": {"val_lm": 2.6350, "ppl": 13.94, "val_mtp": 3.1991},
+      "8192": {"val_lm": 2.5920, "ppl": 13.36, "val_mtp": 3.1601, "pos_ppl": [16.03, 12.25, 13.22, 12.26]}
+    }
+  },
+  "head_to_head_benchmarks_seed42": {
+    "base_2048_step38146": {
+      "piqa_400": {"raw": 65.50, "norm": 66.50},
+      "arc_easy_400": {"raw": 54.75, "norm": 55.25},
+      "winogrande_400": {"raw": 51.75, "norm": 51.75},
+      "hellaswag_400": {"raw": 31.00, "norm": 33.75},
+      "mean_norm": 51.81
+    },
+    "lc8k_step000150_best": {
+      "piqa_400": {"raw": 64.75, "norm": 68.25},
+      "arc_easy_400": {"raw": 55.00, "norm": 54.50},
+      "winogrande_400": {"raw": 53.00, "norm": 53.00},
+      "hellaswag_400": {"raw": 30.75, "norm": 34.50},
+      "mean_norm": 52.56
+    },
+    "lc8k_step000299_final": {
+      "piqa_400": {"raw": 65.00, "norm": 68.00},
+      "arc_easy_400": {"raw": 55.50, "norm": 55.25},
+      "winogrande_400": {"raw": 52.75, "norm": 52.75},
+      "hellaswag_400": {"raw": 31.00, "norm": 34.75},
+      "mean_norm": 52.69
+    }
+  },
+  "verdict": "PASSED_ALL_GATES",
+  "remote_logs": "/data/mini-k3/logs/eval-8k-gate-20261212"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "audited",
+  "date": "2026-12-17",
+  "manifest_path": "/data/mini-k3/data/vl-v1/MANIFEST.json",
+  "manifest_sha256": "e09f365d13f215483b830d058c9ca806495aa5928beb512b8c7d6ff980b961c3",
+  "image_size": 224,
+  "visual_tokens_per_image": 64,
+  "total_train_samples": 30917,
+  "total_val_samples": 957,
+  "sources": {
+    "llava_zh": {"license": "apache-2.0", "repo": "BUAADreamer/llava-en-zh-2k", "revision": "fba994c834822bddd3cd79e929c33135f4289d2b", "train_samples": 959, "validation_samples": 41, "unique_train_images": 956, "unique_val_images": 41, "train_validation_image_overlap": 0},
+    "llava_en": {"license": "apache-2.0", "repo": "BUAADreamer/llava-en-zh-2k", "revision": "fba994c834822bddd3cd79e929c33135f4289d2b", "train_samples": 974, "validation_samples": 23, "unique_train_images": 973, "unique_val_images": 23, "train_validation_image_overlap": 0},
+    "textcaps": {"license": "apache-2.0", "repo": "lmms-lab/LLaVA-OneVision-Data", "revision": "7ca5e5bf8b2006d5dfa0549756198474f0897f63", "train_samples": 11642, "validation_samples": 358, "unique_train_images": 11642, "unique_val_images": 358, "train_validation_image_overlap": 0},
+    "aokvqa": {"license": "apache-2.0", "repo": "lmms-lab/LLaVA-OneVision-Data", "revision": "7ca5e5bf8b2006d5dfa0549756198474f0897f63", "train_samples": 3442, "validation_samples": 101, "unique_train_images": 3442, "unique_val_images": 101, "train_validation_image_overlap": 0},
+    "visual7w": {"license": "apache-2.0", "repo": "lmms-lab/LLaVA-OneVision-Data", "revision": "7ca5e5bf8b2006d5dfa0549756198474f0897f63", "train_samples": 4648, "validation_samples": 140, "unique_train_images": 4648, "unique_val_images": 140, "train_validation_image_overlap": 0},
+    "clevr": {"license": "apache-2.0", "repo": "lmms-lab/LLaVA-OneVision-Data", "revision": "7ca5e5bf8b2006d5dfa0549756198474f0897f63", "train_samples": 9252, "validation_samples": 294, "unique_train_images": 9252, "unique_val_images": 294, "train_validation_image_overlap": 0}
+  }
+}

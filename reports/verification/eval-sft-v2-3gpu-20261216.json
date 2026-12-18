@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-16",
+  "stage": "sft-v2",
+  "hardware": "3x Tesla V100-SXM2-32GB (GPU 0/1/2 at 255W, GPU 3 Prohibited/150W)",
+  "base_checkpoint": "/data/mini-k3/checkpoints/long-context-8192-3gpu/best",
+  "output_checkpoint": "/data/mini-k3/checkpoints/alignment-sft-v2",
+  "best_checkpoint": "/data/mini-k3/checkpoints/alignment-sft-v2/best",
+  "manifest": "/data/mini-k3/data/sft-v2/MANIFEST.json",
+  "manifest_sha256": "30e696917b2d4bf8ba674ad0676434a2545e50de140259bf754ee00b58cc0a9e",
+  "training": {
+    "start_cst": "2026-12-14 22:39:22",
+    "end_cst": "2026-12-16 01:41:00",
+    "duration_hours": 27.03,
+    "epochs": 2.0,
+    "updates": 2957,
+    "tokens_total": 208447997,
+    "supervised_tokens": 162146303,
+    "fp16_skips": 0,
+    "peak_alloc_gib": 22.41,
+    "peak_reserved_gib": 28.91,
+    "blackbox_samples": 46906,
+    "power_3gpu_mean_w": 359.9,
+    "power_3gpu_p95_w": 508.7,
+    "power_3gpu_max_w": 893.4,
+    "power_4gpu_incl_idle_mean_w": 401.4,
+    "power_4gpu_incl_idle_p95_w": 550.1,
+    "power_4gpu_incl_idle_max_w": 934.9,
+    "max_gpu_temps_c": [63.0, 59.0, 58.0, 36.0],
+    "max_host_ipmi_w": 196.0,
+    "volatile_ecc_uncorrected": [0, 0, 0, 0],
+    "sources_selected": {
+      "ultrachat_200k": {"rows": 50000, "tokens_1ep": 58587042, "share_pct": 56.2},
+      "smoltalk_zh": {"rows": 26000, "tokens_1ep": 21629119, "share_pct": 20.7},
+      "sharegpt_zh": {"rows": 16000, "tokens_1ep": 11165793, "share_pct": 10.7},
+      "openhermes": {"rows": 35000, "tokens_1ep": 12860448, "share_pct": 12.3}
+    },
+    "val_trajectory": {
+      "init": {"macro_lm": 2.1089, "macro_mtp": 2.5806, "ultrachat_200k": 2.1445, "smoltalk_zh": 2.2184, "sharegpt_zh": 2.4294, "openhermes": 1.6432},
+      "update_200": {"macro_lm": 1.9056, "macro_mtp": 2.3614, "ultrachat_200k": 1.8994, "smoltalk_zh": 2.0748, "sharegpt_zh": 2.2691, "openhermes": 1.3793},
+      "update_600": {"macro_lm": 1.7972, "macro_mtp": 2.2936, "ultrachat_200k": 1.7785, "smoltalk_zh": 1.9980, "sharegpt_zh": 2.1473, "openhermes": 1.2649},
+      "update_1400": {"macro_lm": 1.7398, "macro_mtp": 2.2387, "ultrachat_200k": 1.7146, "smoltalk_zh": 1.9591, "sharegpt_zh": 2.0846, "openhermes": 1.2009},
+      "update_2200": {"macro_lm": 1.7181, "macro_mtp": 2.1901, "ultrachat_200k": 1.6917, "smoltalk_zh": 1.9425, "sharegpt_zh": 2.0580, "openhermes": 1.1801},
+      "update_2957": {"macro_lm": 1.7104, "macro_mtp": 2.1736, "ultrachat_200k": 1.6840, "smoltalk_zh": 1.9358, "sharegpt_zh": 2.0492, "openhermes": 1.1727}
+    }
+  },
+  "rule8_retention": {
+    "cache_equivalence_cuda": {"passed": true, "full_1_15b_multiturn_exact_10step": true},
+    "niah_5depths_x_10samples_seed1234": {
+      "2048": "50/50 (100.0%)",
+      "4096": "50/50 (100.0%)",
+      "8192": "48/50 (96.0%)",
+      "total": "148/150 (98.7%)"
+    }
+  },
+  "head_to_head_benchmarks_seed42": {
+    "lc8k_step000150_best": {
+      "piqa_400_norm": 68.25,
+      "arc_easy_400_norm": 54.50,
+      "winogrande_400_norm": 53.00,
+      "hellaswag_400_norm": 34.50,
+      "mean_4bench_norm": 52.56,
+      "mmlu_500_raw": 21.80,
+      "mmlu_500_chat": 22.00,
+      "pretrain_val_ppl": {"2048": 14.37, "4096": 13.77, "8192": 13.22}
+    },
+    "alignment_sft_v1_final": {
+      "piqa_400_norm": 67.25,
+      "arc_easy_400_norm": 52.25,
+      "winogrande_400_norm": 50.75,
+      "hellaswag_400_norm": 34.00,
+      "mean_4bench_norm": 51.06,
+      "mmlu_500_raw": 23.00,
+      "mmlu_500_chat": 21.60,
+      "pretrain_val_ppl": {"2048": 15.45, "4096": 14.86, "8192": 14.25}
+    },
+    "alignment_sft_v2_best": {
+      "piqa_400_norm": 66.75,
+      "arc_easy_400_norm": 52.00,
+      "winogrande_400_norm": 52.75,
+      "hellaswag_400_norm": 35.50,
+      "mean_4bench_norm": 51.75,
+      "mmlu_500_raw": 22.80,
+      "mmlu_500_chat": 21.80,
+      "pretrain_val_ppl": {"2048": 16.67, "4096": 16.00, "8192": 15.52}
+    }
+  },
+  "qualitative_multiturn_8scenarios": {
+    "greedy_eos_stop_rate": "11/19 (57.9%)",
+    "default_temp06_rep10_eos_stop_rate": "10/19 (52.6%)",
+    "rep_penalty_112_eos_stop_rate": "17/19 (89.5%)",
+    "improvements_over_sft_v1": [
+      "Zero OpenAssistant identity leakage and zero OpenR1 \\boxed{}</think> CoT leakage.",
+      "Chinese multi-turn fluency, cross-turn memory (S7 Hangzhou/frontend/cycling/photography), and exact numbered format constraint compliance (S8 3 vegetables) dramatically improved.",
+      "4-benchmark norm mean improved +0.69 pp over SFT v1 (51.06% -> 51.75%) while maintaining 98.7% (148/150) 2K/4K/8K NIAH."
+    ],
+    "remaining_gaps_for_dpo": [
+      "Without repetition_penalty, unpenalized list/poem generation still enters repetition loops; DPO on ultrafeedback directly penalizes repetitive/verbose rejected completions.",
+      "Multi-turn cross-reference precision on small 75.5M active capacity benefits from preference sharpening (DPO + sft_loss_weight=0.05)."
+    ]
+  },
+  "remote_logs": "/data/mini-k3/logs/eval-sft-v2-20261216"
+}

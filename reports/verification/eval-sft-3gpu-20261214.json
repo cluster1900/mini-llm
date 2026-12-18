@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-14",
+  "stage": "sft",
+  "hardware": "3x Tesla V100-SXM2-32GB (GPU 0/1/2 at 255W, GPU 3 Prohibited/150W)",
+  "base_checkpoint": "/data/mini-k3/checkpoints/long-context-8192-3gpu/best",
+  "output_checkpoint": "/data/mini-k3/checkpoints/alignment-sft",
+  "best_checkpoint": "/data/mini-k3/checkpoints/alignment-sft/best",
+  "training": {
+    "start_cst": "2026-12-12 21:35:00",
+    "end_cst": "2026-12-13 13:30:00",
+    "duration_hours": 15.92,
+    "updates": 1319,
+    "tokens_total": 142547434,
+    "supervised_tokens": 115098097,
+    "fp16_skips": 0,
+    "peak_alloc_gib": 23.95,
+    "peak_reserved_gib": 29.14,
+    "blackbox_samples": 27550,
+    "power_3gpu_mean_w": 386.5,
+    "power_3gpu_p95_w": 555.9,
+    "power_3gpu_max_w": 900.8,
+    "power_4gpu_incl_idle_mean_w": 428.1,
+    "power_4gpu_incl_idle_p95_w": 597.6,
+    "power_4gpu_incl_idle_max_w": 942.2,
+    "max_gpu_temps_c": [64.0, 60.0, 58.0, 36.0],
+    "max_host_ipmi_w": 196.0,
+    "volatile_ecc_corrected": [0, 0, 1, 0],
+    "volatile_ecc_uncorrected": [0, 0, 0, 0],
+    "val_trajectory": {
+      "init": {"macro_lm": 2.3044, "macro_mtp": 2.7383, "openhermes": 1.7472, "openassistant": 3.6832, "openr1": 1.4829},
+      "update_100": {"macro_lm": 2.1678, "macro_mtp": 2.5553, "openhermes": 1.5650, "openassistant": 3.5530, "openr1": 1.3855},
+      "update_500": {"macro_lm": 1.9121, "macro_mtp": 2.3093, "openhermes": 1.3335, "openassistant": 3.2097, "openr1": 1.1932},
+      "update_1000": {"macro_lm": 1.8417, "macro_mtp": 2.2487, "openhermes": 1.2855, "openassistant": 3.0900, "openr1": 1.1497},
+      "update_1319": {"macro_lm": 1.8319, "macro_mtp": 2.2413, "openhermes": 1.2787, "openassistant": 3.0737, "openr1": 1.1435}
+    }
+  },
+  "rule8_retention": {
+    "cache_equivalence_cuda": {"passed": true, "max_abs_diff": 4.47e-7, "greedy_exact_match": true},
+    "niah_5depths_x_10samples_seed1234": {
+      "2048": "50/50 (100.0%)",
+      "4096": "50/50 (100.0%)",
+      "8192": "49/50 (98.0%)",
+      "total": "149/150 (99.3%)"
+    }
+  },
+  "head_to_head_vs_8k_base": {
+    "lc8k_step000150_best": {
+      "piqa_400_norm": 68.25,
+      "arc_easy_400_norm": 54.50,
+      "winogrande_400_norm": 53.00,
+      "hellaswag_400_norm": 34.50,
+      "mean_4bench_norm": 52.56,
+      "mmlu_500_raw": 21.80,
+      "mmlu_500_chat": 22.00,
+      "pretrain_val_ppl": {"2048": 14.37, "4096": 13.77, "8192": 13.22}
+    },
+    "alignment_sft_final": {
+      "piqa_400_norm": 67.25,
+      "arc_easy_400_norm": 52.25,
+      "winogrande_400_norm": 50.75,
+      "hellaswag_400_norm": 34.00,
+      "mean_4bench_norm": 51.06,
+      "mmlu_500_raw": 23.00,
+      "mmlu_500_chat": 21.60,
+      "pretrain_val_ppl": {"2048": 15.45, "4096": 14.86, "8192": 14.25}
+    }
+  },
+  "qualitative_chat": {
+    "greedy_eos_stop_rate": "5/8 (62.5%)",
+    "observations": [
+      "Clean assistant persona, code fences, and EOS termination on single-turn English prompts.",
+      "Greedy decoding still loops on open-ended multi-turn and Chinese prompts; temp=0.7/top_p=0.9 removes loops on Chinese/English QA.",
+      "Strict constraint adherence, math accuracy, and Chinese instruction-following remain limited by 75.5M active non-embed capacity, <0.5% Chinese SFT mix, and lack of preference alignment (DPO)."
+    ]
+  },
+  "remote_logs": "/data/mini-k3/logs/eval-sft-20261214"
+}

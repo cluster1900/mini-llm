@@ -1,0 +1,36 @@
+{
+  "status": "audited",
+  "date": "2026-12-16",
+  "manifest_path": "/data/mini-k3/data/dpo-v2/MANIFEST.json",
+  "manifest_sha256": "b717c2d9c59e99057de84fe11362d424f3c8d31e9b52bc9ff08fa6edbbfb6369",
+  "upstream_sft_manifest_sha256": "30e696917b2d4bf8ba674ad0676434a2545e50de140259bf754ee00b58cc0a9e",
+  "dpo_v2_mix": {
+    "train_pairs": 44850,
+    "validation_pairs": 747,
+    "avg_train_chosen_resp_tokens": 250.82,
+    "avg_train_rejected_resp_tokens": 261.89,
+    "chosen_to_rejected_len_ratio": 0.9577,
+    "train_validation_overlap": 0,
+    "ultrafeedback_aligned_pairs": 41026,
+    "onpolicy_zh_en_unique_pairs": 956,
+    "onpolicy_zh_en_repeated_pairs": 3824,
+    "onpolicy_val_pairs": 137
+  },
+  "ultrafeedback_aligned": {
+    "train_pairs": 41026,
+    "validation_pairs": 610,
+    "avg_train_chosen_resp_tokens": 256.67,
+    "avg_train_rejected_resp_tokens": 271.15,
+    "train_validation_overlap": 0,
+    "ultrafeedback_train_filter": {
+      "input": 59872,
+      "skip_length_bias": 18836,
+      "kept": 41026,
+      "chosen_resp_tokens": 10530322,
+      "rejected_resp_tokens": 11124349,
+      "chosen_longer": 20075,
+      "rejected_longer": 20376,
+      "skip_encode_or_long": 10
+    }
+  }
+}

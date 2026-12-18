@@ -1,0 +1,12 @@
+{
+  "status": "audited",
+  "date": "2026-12-17",
+  "manifest_path": "/data/mini-k3/data/long-context-16k/MANIFEST.json",
+  "manifest_sha256": "bf32fe02caccfbedee837d3a301927be00449bbb3d15b930856da45c9f2b7302",
+  "upstream_sft_manifest_sha256": "30e696917b2d4bf8ba674ad0676434a2545e50de140259bf754ee00b58cc0a9e",
+  "sources": {
+    "packed_sft_16k": {"train_docs": 1200, "validation_docs": 45, "train_tokens": 17447142, "train_supervised_tokens": 13742447, "avg_train_tokens": 14539.3, "max_train_tokens": 16343, "train_validation_overlap": 0},
+    "long_recall_16k": {"train_docs": 600, "validation_docs": 36, "train_tokens": 7867761, "train_supervised_tokens": 2797844, "avg_train_tokens": 13112.9, "max_train_tokens": 16367, "train_validation_overlap": 0},
+    "replay_short_chat": {"train_docs": 1200, "validation_docs": 90, "train_tokens": 836944, "train_supervised_tokens": 658358, "avg_train_tokens": 697.5, "max_train_tokens": 2044, "train_validation_overlap": 0}
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-17",
+  "stage": "Route D — 3-GPU 780W 16K Continual Long-Context Extension (--freeze_routed_experts)",
+  "checkpoint": "/data/mini-k3/checkpoints/alignment-grpo-16k/best",
+  "base_checkpoint": "/data/mini-k3/checkpoints/alignment-grpo/best",
+  "dataset_manifest": "/data/mini-k3/data/long-context-16k/MANIFEST.json",
+  "model_code_sha256": "3e291ca2d6dad2efd2f36466697ced9fb1ea74e65ab8d1af8a4436b256b80c89",
+  "training": {
+    "duration_hours": 2.52,
+    "updates": 100,
+    "tokens_seen": 26013294,
+    "supervised_tokens": 17116822,
+    "skips": 0,
+    "peak_vram_gib": {"allocated": 19.85, "reserved": 30.87},
+    "validation": {
+      "init": {"macro_lm": 1.9068, "macro_mtp": 2.5320, "packed_sft_16k": 1.9036, "long_recall_16k": 1.8959, "replay_short_chat": 1.9209},
+      "final_update_100": {"macro_lm": 1.8471, "macro_mtp": 2.4081, "packed_sft_16k": 1.8358, "long_recall_16k": 1.8270, "replay_short_chat": 1.8785},
+      "consecutive_new_best": "4/4"
+    },
+    "telemetry_2s": {
+      "samples": 4479,
+      "gpu3_train_watts": {"mean": 446.2, "p95": 602.3, "peak": 740.8},
+      "box_4gpu_watts": {"mean": 487.8, "p95": 644.0, "peak": 782.5, "over780_samples": 1},
+      "max_temp_c": [68, 61, 57, 37],
+      "uncorrected_ecc": [0, 0, 0, 0]
+    }
+  },
+  "rule8_long_context": {
+    "test_cache_equivalence": "3/3 passed",
+    "full_1_15b_multiturn_cache_parity": {"steps": 10, "exact": true},
+    "inference_16k_vram_gib": {"allocated": 5.87, "reserved": 5.96, "prefill_plus_1_s": 2.61},
+    "niah_5depths_seed42": {
+      "2048": {"correct": 50, "total": 50, "acc": 1.0},
+      "4096": {"correct": 50, "total": 50, "acc": 1.0},
+      "8192": {"correct": 50, "total": 50, "acc": 1.0},
+      "16384": {"correct": 27, "total": 50, "acc": 0.54, "by_depth": {"0.1": 0.3, "0.3": 0.4, "0.5": 0.3, "0.7": 0.8, "0.9": 0.9}, "untrained_baseline_acc": 0.34},
+      "overall_2k_to_8k": {"correct": 150, "total": 150, "acc": 1.0},
+      "overall_2k_to_16k": {"correct": 177, "total": 200, "acc": 0.885}
+    },
+    "rule8_16k_verdict": "PARTIAL — 2K/4K/8K reached 150/150 (100%), 16K rose +20pp (34% -> 54%; 70/90% depths 80-90%), but early/mid 16K depths (10-50%) require a longer pretrain-scale 16K stage (~100M+ tokens) to reach >=90%. Pure-text 8K flagship remains alignment-grpo/best."
+  },
+  "benchmarks_seed42": {
+    "piqa_400": {"raw": 0.6425, "norm": 0.6650},
+    "arc_easy_400": {"raw": 0.5200, "norm": 0.5300},
+    "winogrande_400": {"raw": 0.5225, "norm": 0.5225},
+    "hellaswag_400": {"raw": 0.3225, "norm": 0.3550},
+    "four_bench_norm_mean": 0.518125,
+    "mmlu_500_raw": 0.2280,
+    "mmlu_500_chat": 0.2180,
+    "pretrain_val_ppl": {"2048": 16.80, "4096": 16.11, "8192": 15.52}
+  },
+  "multiturn_8scenarios_19turns": {
+    "greedy_temp0_rep1": {"eos_rate": 0.8421, "norep_rate": 0.6842, "mean_reward": 0.449, "avg_tok": 77.4},
+    "default_temp06_rep1": {"eos_rate": 0.8421, "norep_rate": 0.7895, "mean_reward": 0.485, "avg_tok": 106.8},
+    "rep_penalty_temp06_rep112": {"eos_rate": 1.0, "norep_rate": 1.0, "mean_reward": 0.764, "avg_tok": 64.3}
+  }
+}
