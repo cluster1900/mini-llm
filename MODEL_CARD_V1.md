@@ -1,6 +1,10 @@
 # Mini Kimi K3 v1 (`1.15B`) — 封版模型卡与发布说明
 
-> 封版日期：`2026-12-18` · Git Tag：`v1.1.0-sealed` · 模型架构指纹 `model_code_sha256`：`3e291ca2d6dad2efd2f36466697ced9fb1ea74e65ab8d1af8a4436b256b80c89`
+> - 封版日期：`2026-12-18` · Release Tag：`v1.0`
+> - **Hugging Face 模型仓库（完整单文件权重）**：https://huggingface.co/HawkWu525/Mini-Kimi-K3-1.15B-v1
+> - **GitHub 代码仓库**：https://github.com/cluster1900/mini-llm
+> - **GitHub Release `v1.0`（分卷镜像）**：https://github.com/cluster1900/mini-llm/releases/tag/v1.0
+> - 模型架构指纹（10B 预训练期）`model_code_sha256`：`3e291ca2d6dad2efd2f36466697ced9fb1ea74e65ab8d1af8a4436b256b80c89`
 
 ---
 

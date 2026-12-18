@@ -2,9 +2,12 @@
 
 > 本文档覆盖当前 V100 机器的预训练、SFT、DPO 与 PPO/GRPO 对齐流程。
 
-## 2026-12-18 仓库根目录扁平化整理、冗余清理与 `README.md` 补齐
+## 2026-12-18 仓库根目录扁平化整理、冗余清理与双平台发布（GitHub Release + Hugging Face）
 
-* **用户明确指令（2026-12-18 10:25 CST）**：将原 `train/` 内全部保留代码与文档平铺至仓库根目录，清理 `84 MB` 第三方参考电子书 `reference/`、历史废弃 v1 旧清洗/下载/迁移脚本及 9 月旧阶段调试快照（`reports/background`、`code-snapshots`、`real`），保留全部 `reports/verification/` 评测归档与 `reports/DATA_PROVENANCE_REGISTRY.md`；同步重构全部 `from train.*` 导入为根目录导入、更新 `AGENTS.md` 红线第 1–3 条并新增根目录 `README.md`。（注：调整 `models/*.py` 导入路径后新根布局 `model_code_sha256` 较历史 10B 预训练指纹会更新，但不影响已封版 `v1.1.0-sealed` 权重加载与推理。）
+* **用户明确指令（2026-12-18 10:25–12:08 CST）**：将原 `train/` 内全部保留代码与文档平铺至仓库根目录，清理 `84 MB` 第三方参考电子书 `reference/`、历史废弃 v1 旧清洗/下载/迁移脚本及 9 月旧阶段调试快照，保留全部 `reports/verification/` 评测归档与 `reports/DATA_PROVENANCE_REGISTRY.md`；重置单次干净提交后在双平台发布全部 4 套无损权重并互链标注：
+  * **GitHub 代码仓库**：https://github.com/cluster1900/mini-llm
+  * **GitHub Release `v1.0`（`<1.8 GiB` 无损分卷镜像）**：https://github.com/cluster1900/mini-llm/releases/tag/v1.0
+  * **Hugging Face 模型仓库（单文件完整 `model.pt`）**：https://huggingface.co/HawkWu525/Mini-Kimi-K3-1.15B-v1
 
 ## 2026-12-18 Mini K3 1.15B v1 正式封版（`v1.1.0-sealed`）与冗余清理
 

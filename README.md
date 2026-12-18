@@ -1,5 +1,9 @@
 # Mini Kimi K3 (`mini-llm`)
 
+> - **GitHub 代码仓库**：https://github.com/cluster1900/mini-llm
+> - **Hugging Face 模型与完整权重（单文件直下，无需合并）**：https://huggingface.co/HawkWu525/Mini-Kimi-K3-1.15B-v1
+> - **GitHub Release `v1.0`（分卷镜像）**：https://github.com/cluster1900/mini-llm/releases/tag/v1.0
+
 从零构建、端到端全链路训练并验证的 **1.15B 稀疏 MoE + 混合线性/稀疏全注意力 + 多模态视觉语言模型（Mini Kimi K3 v1）**。
 
 本项目在 **3×Tesla V100-SXM2 32GB** 消费/老一代算力环境下，完整跑通了现代大模型从 **数据源审计与 13-gram 去污染 → 10B 预训练 → 8K 长上下文扩展 → 中英双语多轮 SFT → 长度归一化 DPO → 在线可验证强化学习 GRPO → 内置 `MoonViT-V2` 视觉塔唤醒 → 冻结视觉塔合体 GRPO** 的全部工程环节，并坚持每阶段门禁短跑、KV Cache 数值等价测试与原始评测 JSON 全量归档。
@@ -83,10 +87,13 @@
 
 ## 快速开始
 
-### 1. 环境安装与单元测试
+### 1. 环境安装、下载权重与单元测试
 
 ```bash
 pip install -r requirements.txt
+
+# 从 Hugging Face 下载主交付统一旗舰权重（单个完整 model.pt，无需合并分卷）
+hf download HawkWu525/Mini-Kimi-K3-1.15B-v1 --include "vl-8k/*" --local-dir ./weights
 
 # 运行核心单元测试（CPU 即可）
 python -m unittest -v test_architecture.py test_chat.py test_serve_demo.py \
